@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fall Bulk — Training</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg:#0e0e0e; --bg2:#161616; --bg3:#1f1f1f; --border:rgba(255,255,255,0.07);
+    --text:#f0ede8; --muted:#6b6760; --accent:#c8f56a; --accent2:#f5a623; --r:10px;
+  }
+  body { font-family:'Syne',sans-serif; background:var(--bg); color:var(--text);
+    padding:2rem 1.1rem 4rem; max-width:760px; margin:0 auto; line-height:1.55; }
+
+  .header { border-bottom:1px solid var(--border); padding-bottom:1.1rem; margin-bottom:1rem; }
+  .header-top { display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; }
+  h1 { font-size:26px; font-weight:700; letter-spacing:-0.02em; }
+  .pill { font-family:'DM Mono',monospace; font-size:11px; background:var(--accent2); color:#0e0e0e;
+    padding:3px 10px; border-radius:100px; font-weight:500; }
+  .header-sub { font-family:'DM Mono',monospace; font-size:12px; color:var(--muted); margin-top:.4rem; }
+
+  .gates { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); background:var(--bg3);
+    border-left:2px solid var(--accent2); border-radius:6px; padding:9px 11px; margin-bottom:1.2rem; line-height:1.7; }
+  .gates b { color:var(--text); font-weight:500; }
+
+  /* TABS — pure CSS via hidden radio inputs; works with no JavaScript at all. */
+  .tabin { position:absolute; width:0; height:0; opacity:0; pointer-events:none; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding-bottom:6px; margin-bottom:1.2rem;
+    -webkit-overflow-scrolling:touch; }
+  .tabs label { font-family:'DM Mono',monospace; font-size:12px; white-space:nowrap; cursor:pointer;
+    background:var(--bg2); border:1px solid var(--border); color:var(--muted);
+    padding:8px 13px; border-radius:100px; transition:.15s; }
+  .tabs label:hover { border-color:rgba(255,255,255,.18); color:var(--text); }
+  #t-la:checked ~ .tabs label[for="t-la"],
+  #t-ua:checked ~ .tabs label[for="t-ua"],
+  #t-lb:checked ~ .tabs label[for="t-lb"],
+  #t-ub:checked ~ .tabs label[for="t-ub"],
+  #t-cardio:checked ~ .tabs label[for="t-cardio"],
+  #t-ready:checked ~ .tabs label[for="t-ready"] { background:var(--accent); color:#0e0e0e; border-color:var(--accent); font-weight:500; }
+
+  .day { display:none; }
+  #t-la:checked ~ #la,
+  #t-ua:checked ~ #ua,
+  #t-lb:checked ~ #lb,
+  #t-ub:checked ~ #ub,
+  #t-cardio:checked ~ #cardio,
+  #t-ready:checked ~ #ready { display:block; }
+  .day-head { margin-bottom:.3rem; }
+  .day-title { font-size:19px; font-weight:700; letter-spacing:-0.01em; }
+  .day-focus { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); }
+
+  .section-label { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted);
+    text-transform:uppercase; letter-spacing:.1em; margin:1.5rem 0 .7rem; display:flex; align-items:center; gap:10px; }
+  .section-label::after { content:''; flex:1; height:1px; background:var(--border); }
+  .section-label.rehab-l::before { content:'♺'; color:var(--accent); }
+  .section-label.warm-l::before { content:'▲'; color:var(--accent2); font-size:8px; }
+
+  .list { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); padding:.5rem .9rem; }
+  .li { display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+    font-size:13.5px; padding:7px 0; border-bottom:1px solid var(--border); }
+  .li:last-child { border-bottom:none; }
+  .li .rx { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); text-align:right; flex-shrink:0; white-space:nowrap; }
+  .li .why { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); }
+  .grp { font-family:'DM Mono',monospace; font-size:10px; color:var(--accent2); text-transform:uppercase;
+    letter-spacing:.06em; padding:9px 0 3px; }
+  .cap { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); margin-top:6px; line-height:1.6; }
+
+  .ex { background:var(--bg2); border:1px solid var(--border); border-radius:var(--r); margin-bottom:8px; overflow:hidden; }
+  .ex[open] { border-color:rgba(255,255,255,.16); }
+  .ex summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:.75rem .9rem; }
+  .ex summary::-webkit-details-marker { display:none; }
+  .ex-name { font-size:14.5px; font-weight:700; flex:1; letter-spacing:-0.01em; }
+  .ex-meta { font-family:'DM Mono',monospace; font-size:11px; color:var(--accent); white-space:nowrap; }
+  .badge { font-family:'DM Mono',monospace; font-size:9px; padding:2px 7px; border-radius:100px;
+    text-transform:uppercase; letter-spacing:.04em; flex-shrink:0; }
+  .badge.keep { background:#1a2e1a; color:#7ecb7e; }
+  .badge.skip { background:var(--bg3); color:var(--muted); }
+  .badge.hold { background:#3a2410; color:#f5a623; }
+  .chev { color:var(--muted); font-size:11px; transition:transform .15s; }
+  .ex[open] .chev { transform:rotate(90deg); }
+  .ex-body { padding:0 .9rem .85rem; border-top:1px solid var(--border); }
+  .fld { padding:.6rem 0; border-bottom:1px solid var(--border); }
+  .fld:last-child { border-bottom:none; }
+  .fld-k { display:block; font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase;
+    letter-spacing:.07em; color:var(--accent2); margin-bottom:2px; }
+  .fld-v { font-size:13px; color:var(--text); }
+  .fld-k.taken { color:var(--accent); }
+
+  .note { font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); background:var(--bg3);
+    border-radius:6px; padding:9px 11px; margin-top:.6rem; line-height:1.7; border-left:2px solid var(--accent); }
+  .note b { color:var(--text); font-weight:500; }
+  .foot { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); margin-top:2.5rem;
+    border-top:1px solid var(--border); padding-top:1rem; }
+</style>
+</head>
+<body>
+
+<input type="radio" name="day" id="t-la" class="tabin" checked>
+<input type="radio" name="day" id="t-ua" class="tabin">
+<input type="radio" name="day" id="t-lb" class="tabin">
+<input type="radio" name="day" id="t-ub" class="tabin">
+<input type="radio" name="day" id="t-cardio" class="tabin">
+<input type="radio" name="day" id="t-ready" class="tabin">
+
+<div class="header">
+  <div class="header-top">
+    <h1>Fall Bulk — Training</h1>
+    <span class="pill">4-DAY UPPER/LOWER</span>
+  </div>
+  <p class="header-sub">Mon Lower A · Tue Upper A · Thu Lower B · Fri Upper B · most muscles 2×/week</p>
+</div>
+
+<div class="gates">
+  <b>Current phase (PT):</b> hold barbell squats &amp; deadlifts — ankle instability. Drive the machine leg work (hack squat, leg press) at moderate load instead. Upper body at <b>~65% 1RM, higher reps</b>, no heavy top sets, until the right rotator cuff settles. No running yet · no chalk, use straps · tap any exercise for options; see the <b>Ready?</b> tab for how you'll know it's time to progress.
+</div>
+
+<div class="tabs">
+  <label for="t-la">Lower A</label>
+  <label for="t-ua">Upper A</label>
+  <label for="t-lb">Lower B</label>
+  <label for="t-ub">Upper B</label>
+  <label for="t-cardio">Cardio?</label>
+  <label for="t-ready">Ready?</label>
+</div>
+
+<!-- LOWER A -->
+<div class="day" id="la">
+  <div class="day-head"><div class="day-title">Lower A — Squat focus</div><div class="day-focus">Monday</div></div>
+  <div class="section-label warm-l">Warm-up</div>
+  <div class="list">
+    <div class="li"><span>Banded ankle, 4-way: foot up (DF), down (PF), in (inv), out (ev) <span class="why">· ankle stability</span></span><span class="rx">2×15 ea</span></div>
+    <div class="li"><span>Bent-knee + straight-leg calf raise <span class="why">· calves / shins</span></span><span class="rx">2×12 ea</span></div>
+    <div class="li"><span>Single-leg balance <span class="why">· ankle</span></span><span class="rx">2×30s/side</span></div>
+    <div class="li"><span>Banded monster walk <span class="why">· glute med</span></span><span class="rx">2×15 steps</span></div>
+    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+  </div>
+  <div class="section-label">Main</div>
+  <p class="note" style="margin:0 0 12px">Ankle phase: barbell squats and deadlifts are parked. Drive the machine leg work at moderate load and higher reps; the "hold" lifts stay listed for when the ankle clears (see Ready?).</p>
+
+  <details class="ex"><summary><span class="ex-name">Back Squat</span><span class="ex-meta">on hold · ankle</span><span class="badge hold">hold</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">Do instead (on hold)</span><span class="fld-v">Barbell squats are parked for the ankle. Run hack squat or leg press at moderate load, about 3×12–15, until the ankle green-lights. The cues below are for when you return.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Grip the floor with your toes so the ankle doesn't roll. Brace ribs-stacked to kill anterior pelvic tilt. Think "bend the bar down" to fire the lats. Depth and knee tracking are already good per PT.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — this is the main lift.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Goblet squat 3×12.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Romanian Deadlift</span><span class="ex-meta">3×8 · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">DB RDL, or a rack pull / RDL off a squat rack's knee-level safety bars. No chalk on site — use straps.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Hips back, soft knees, bar dragging the thighs, flat back, feel the hamstring stretch and stop there.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB RDL 3×12.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Leg Press</span><span class="ex-meta">3×10–12 · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Hack squat or seated leg press (both on site).</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Feet mid-platform, a touch higher and wider (loads glutes/hams, spares the shins). Drive through mid-foot/heel, push the outside edge of each foot so the knees don't cave, stop before the low back rounds off the pad.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Walking lunge 3×12/leg.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Seated Leg Curl</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Lying leg curl or the leg-ext/leg-curl combo machine.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Control the negative, full range, no bouncing.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Nordic or band curl 3×10.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Weighted Hanging Leg Raise</span><span class="ex-meta">3×10–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Captain's-chair or crunch machine; lying leg raise on a mat.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Posterior pelvic tilt, no swinging, control the way down.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Lying leg raise 3×15.</span></div>
+    </div></details>
+
+  <div class="section-label rehab-l">At home, after the walk</div>
+  <div class="list">
+    <div class="li"><span>Tibialis raise (toes-up, back to wall) <span class="why">· front shin</span></span><span class="rx">3×15–25</span></div>
+    <div class="li"><span>Dead bug (posterior-tilt cue) <span class="why">· anti-APT core</span></span><span class="rx">3×8/side</span></div>
+    <div class="li"><span>Kneeling hip-flexor / couch stretch <span class="why">· anti-APT hips</span></span><span class="rx">2×30s/side</span></div>
+  </div>
+  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+</div>
+
+<!-- UPPER A -->
+<div class="day" id="ua">
+  <div class="day-head"><div class="day-title">Upper A — Horizontal: press &amp; row</div><div class="day-focus">Tuesday</div></div>
+  <div class="section-label warm-l">Warm-up</div>
+  <div class="list">
+    <div class="li"><span>Band pull-apart <span class="why">· scap / posture</span></span><span class="rx">2×20</span></div>
+    <div class="li"><span>Band shoulder external rotation <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
+    <div class="li"><span>Scapular retraction (band or prone) <span class="why">· mid-trap</span></span><span class="rx">2×12</span></div>
+    <div class="li"><span>Doorway pec stretch <span class="why">· chest / posture</span></span><span class="rx">2×30s</span></div>
+    <div class="li"><span>Thoracic extension: foam roller, bench edge, or cat-cow <span class="why">· upper back</span></span><span class="rx">2×10</span></div>
+    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+  </div>
+  <div class="section-label">Main</div>
+  <p class="note" style="margin:0 0 12px">Cuff phase: run these at ~65% of your 1RM for higher reps (about 3×12–15 at RPE 7), no heavy top sets, until the right rotator cuff settles. The rep targets shown are your rebuilt-strength scheme, so lighten them and add reps for now (see Ready?).</p>
+
+  <details class="ex"><summary><span class="ex-name">Barbell Bench Press</span><span class="ex-meta">4×5 · RPE 7–8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Iso-lateral chest press, incline Smith, or a plate incline/chest press.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Shoulder blades pinned and down, slight arch, elbows ~45°, bar to the lower chest. Right cuff: hold RPE 7–8, no grinders.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — main lift. Superset with the row to save time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB floor press or push-up 3×8–12.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Barbell Bent-Over Row</span><span class="ex-meta">3×8 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Seal row, Nautilus Leverage row, or the machine/vertical row.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Back-thickness priority. Hinge ~45°, pull to the belly, squeeze the shoulder blades, no jerking.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB bent row 3×10–12.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Incline DB Press</span><span class="ex-meta">3×10–12 · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Plate incline press, incline Smith, or the iso-lateral incline press.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Upper-chest priority (your #1 lagging area). ~30° bench, elbows slightly tucked, full stretch at the bottom.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Incline push-up 3×12–15.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Chest-Supported Row</span><span class="ex-meta">3×10–12 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Seal row or Nautilus Leverage row (chest against the pad).</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Chest glued to the pad, lead with the elbows, pause at the top. More back thickness.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB row, chest on an incline bench 3×12.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">DB Lateral Raise</span><span class="ex-meta">4×12–20 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Side lateral-raise machine or a cable lateral.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Slight forward lean, lead with the elbows, don't shrug the traps up.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lateral raise 3×20.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Cable Face Pull</span><span class="ex-meta">3×15–20 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Reverse pec-deck, band pull-apart, or one of the other 4+ cable stations.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Rear-delt / posture priority. Pull to the forehead, thumbs back, finish with external rotation.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — it doubles as cuff/posture work.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band rear-delt fly 3×20.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Cable Triceps Pushdown</span><span class="ex-meta">2×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Tricep-press machine or another cable station.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Elbows pinned to the sides, full lockout, control on the way up.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band pushdown or bench dip 3×12.</span></div>
+    </div></details>
+
+  <div class="section-label rehab-l">At home, after the walk</div>
+  <div class="list">
+    <div class="li"><span>Serratus activation at wall with foam roll <span class="why">· serratus</span></span><span class="rx">3×12</span></div>
+    <div class="li"><span>Bird dog <span class="why">· core / hip</span></span><span class="rx">3×8/side</span></div>
+    <div class="li"><span>Prone W scapular retraction <span class="why">· lower trap</span></span><span class="rx">3×12</span></div>
+  </div>
+  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+</div>
+
+<!-- LOWER B -->
+<div class="day" id="lb">
+  <div class="day-head"><div class="day-title">Lower B — Deadlift focus</div><div class="day-focus">Thursday</div></div>
+  <div class="section-label warm-l">Warm-up</div>
+  <div class="list">
+    <div class="li"><span>Banded ankle, 4-way: foot up (DF), down (PF), in (inv), out (ev) <span class="why">· ankle stability</span></span><span class="rx">2×15 ea</span></div>
+    <div class="li"><span>Bent-knee + straight-leg calf raise <span class="why">· calves / shins</span></span><span class="rx">2×12 ea</span></div>
+    <div class="li"><span>Single-leg balance <span class="why">· ankle</span></span><span class="rx">2×30s/side</span></div>
+    <div class="li"><span>Banded monster walk <span class="why">· glute med</span></span><span class="rx">2×15 steps</span></div>
+    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+  </div>
+  <div class="section-label">Main</div>
+  <p class="note" style="margin:0 0 12px">Ankle phase: the barbell deadlift is parked. Build the posterior chain through the glute-press and leg-curl machines and hip thrusts at moderate load; the deadlift stays listed for when the ankle clears (see Ready?).</p>
+
+  <details class="ex"><summary><span class="ex-name">Conventional Deadlift</span><span class="ex-meta">on hold · ankle</span><span class="badge hold">hold</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">Do instead (on hold)</span><span class="fld-v">Deadlifts are parked for the ankle. Lean on hip thrust / glute press and the leg curls below; a light RDL only if it stays pain-free. The cues below are for when you return.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Bar over mid-foot, brace hard, push the floor away, hips and shoulders rise together. Keep it RPE 7–8, leave the grinders alone.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — main lift.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB or single-leg RDL 3×10.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Barbell Hip Thrust</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Glute-press machine.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Chin tucked, ribs down, full lockout squeeze, brief pause at the top.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Single-leg glute bridge 3×15.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Lying Leg Curl</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Seated leg curl or the leg-ext/leg-curl combo.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Control, full range, hips down on the pad.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band or Nordic curl 3×10.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Hip Abduction</span><span class="ex-meta">3×15 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Abductor/adductor machine, a cable, or a banded monster walk.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Glute med (your pronation driver). Slight forward lean, control both directions.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Banded monster walk 3×20 steps.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Cable Crunch</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Crunch machine or a weighted crunch on the mat.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Flex the spine (not the hips), round down over the weight, control the return.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Weighted crunch or plank, 3 sets.</span></div>
+    </div></details>
+
+  <div class="section-label rehab-l">At home, after the walk</div>
+  <div class="list">
+    <div class="li"><span>Short-foot / toe splay <span class="why">· arch / pronation</span></span><span class="rx">2×10</span></div>
+    <div class="li"><span>Tibialis raise (toes-up, back to wall) <span class="why">· front shin</span></span><span class="rx">3×15–25</span></div>
+    <div class="li"><span>Kneeling hip-flexor / couch stretch <span class="why">· anti-APT hips</span></span><span class="rx">2×30s/side</span></div>
+  </div>
+  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+</div>
+
+<!-- UPPER B -->
+<div class="day" id="ub">
+  <div class="day-head"><div class="day-title">Upper B — Vertical: overhead &amp; pull-up</div><div class="day-focus">Friday</div></div>
+  <div class="section-label warm-l">Warm-up</div>
+  <div class="list">
+    <div class="li"><span>Band pull-apart <span class="why">· scap / posture</span></span><span class="rx">2×20</span></div>
+    <div class="li"><span>Band shoulder external rotation <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
+    <div class="li"><span>Scapular retraction (band or prone) <span class="why">· mid-trap</span></span><span class="rx">2×12</span></div>
+    <div class="li"><span>Doorway pec stretch <span class="why">· chest / posture</span></span><span class="rx">2×30s</span></div>
+    <div class="li"><span>Thoracic extension: foam roller, bench edge, or cat-cow <span class="why">· upper back</span></span><span class="rx">2×10</span></div>
+    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+  </div>
+  <div class="section-label">Main</div>
+  <p class="note" style="margin:0 0 12px">Cuff phase: run these at ~65% of your 1RM for higher reps (about 3×12–15 at RPE 7), no heavy top sets, until the right rotator cuff settles. The rep targets shown are your rebuilt-strength scheme, so lighten them and add reps for now (see Ready?).</p>
+
+  <details class="ex"><summary><span class="ex-name">Weighted Pull-Up</span><span class="ex-meta">4×6–8 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Pull-up bars on the five racks; chin/dip-assist machine if needed; any lat pulldown (cable/plate/leverage/fixed).</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Full hang, drive the elbows down, chest to the bar, no kipping. No weighted strength yet? Use Lat Pulldown 4×8–10 @ RPE 8 as the main pull.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — main pull.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band-assisted pull-up 3×10.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Standing Overhead Press</span><span class="ex-meta">3×6–8 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Plate or selectorized shoulder-press machine.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Ribs down (no lean-back), squeeze glutes, bar finishes over mid-foot. Cuff-friendly: stop shy of failure.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB shoulder press 3×10.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Weighted Dip</span><span class="ex-meta">3×8–12 · RPE 8–9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Dip machine, or the Nautilus Leverage decline press for the lower chest.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Lean the torso forward for lower chest, controlled depth for shoulder comfort, don't overstretch the cuff at the bottom.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Bench or parallel-bar dip 3×10–15.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Wide-Grip Lat Pulldown</span><span class="ex-meta">3×10–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Leverage, plate, or fixed lat pulldown; a cable station with a bar.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Chest up, drive the elbows to the hips, no lean-back swing.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lat pulldown 3×15.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">DB Lateral Raise</span><span class="ex-meta">3×15–20 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Side lateral-raise machine or a cable.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Lead with the elbows, no trap shrug, control the lower.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lateral raise 3×20.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Incline DB Curl</span><span class="ex-meta">3×10–12 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Preacher bench, the bicep-curl machine, a cable, or the arm machine in the dumbbell zone.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Elbows back and pinned, full stretch at the bottom, no swinging.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band curl 3×15.</span></div>
+    </div></details>
+
+  <details class="ex"><summary><span class="ex-name">Reverse Pec-Deck</span><span class="ex-meta">3×15–20 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body">
+      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Cable face pull or a band rear-delt fly.</span></div>
+      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Rear delt. Soft elbows, squeeze the shoulder blades, no momentum.</span></div>
+      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
+      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band rear-delt fly 3×20.</span></div>
+    </div></details>
+
+  <div class="section-label rehab-l">At home, after the walk</div>
+  <div class="list">
+    <div class="li"><span>Serratus activation at wall with foam roll <span class="why">· serratus</span></span><span class="rx">3×12</span></div>
+    <div class="li"><span>Bird dog <span class="why">· core / hip</span></span><span class="rx">3×8/side</span></div>
+    <div class="li"><span>Thoracic extension: foam roller, bench edge, or cat-cow <span class="why">· upper back</span></span><span class="rx">2×10</span></div>
+  </div>
+  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+</div>
+
+<!-- CARDIO -->
+<div class="day" id="cardio">
+  <div class="day-head"><div class="day-title">Cardio — not yet</div><div class="day-focus">green lights before you start</div></div>
+  <div class="note"><b>Right now:</b> skip structured cardio. The ~25-min walk each way to the gym is your Zone 2 and NEAT. Treadmills are there for incline walking when you want; the Stairmaster aggravates your lower back, so leave it.</div>
+
+  <div class="section-label">Add cardio only when these clear</div>
+  <div class="list">
+    <div class="grp">Shins</div>
+    <div class="li"><span>Pain-free walking and to the touch; no morning shin ache</span><span class="rx">~2 wks clean</span></div>
+    <div class="li"><span>Calf raises and a few single-leg hops, pain-free</span><span class="rx">both legs</span></div>
+    <div class="grp">Ankles</div>
+    <div class="li"><span>Single-leg balance steady (progress to eyes-closed)</span><span class="rx">30s+/side</span></div>
+    <div class="li"><span>Step-downs / single-leg work show no wobble or rolling</span><span class="rx">controlled</span></div>
+    <div class="grp">Heart</div>
+    <div class="li"><span>Already cleared, so reintroduce gradually with a HR monitor early</span><span class="rx">ramp slow</span></div>
+    <div class="li"><span>Stop for chest pain, palpitations, or dizziness; clear intensity jumps with cardiology</span><span class="rx">hard rule</span></div>
+    <div class="grp">Recovery</div>
+    <div class="li"><span>Lifts, sleep, appetite solid and bodyweight still trending up</span><span class="rx">bulk intact</span></div>
+  </div>
+  <div class="note">When those are green, ramp in order: <b>incline treadmill walking, then easy Zone 2, then intervals</b>, and add running only once the shins are fully symptom-free. BJJ goes in the Saturday slot once settled and shin-cleared (~October), easing into live rolling given the fresh heart clearance.</div>
+</div>
+
+<!-- READY -->
+<div class="day" id="ready">
+  <div class="day-head"><div class="day-title">Ready? — how you'll know</div><div class="day-focus">progress by signs, not dates</div></div>
+  <div class="note">There is no calendar date. Progress each area when its self-tests go clean, and reassess every 2–3 weeks. Ankles and cuff move independently, so your legs may clear before your shoulder or the reverse. PT called it ~99% biomechanics, so consistent rehab plus these checks are what actually move you forward.</div>
+
+  <div class="section-label">Ankles → back to barbell squats / deadlifts</div>
+  <div class="list">
+    <div class="li"><span>Single-leg balance rock-solid, then eyes-closed <span class="why">· proprioception</span></span><span class="rx">45s → 20–30s</span></div>
+    <div class="li"><span>Step-down / single-leg squat, no roll or knee cave <span class="why">· control</span></span><span class="rx">clean</span></div>
+    <div class="li"><span>Pain-free full weight-bearing, including loaded machine legs <span class="why">· no pain</span></span><span class="rx">no pain</span></div>
+    <div class="li"><span>Single-leg calf raises, symmetrical left vs right <span class="why">· strength</span></span><span class="rx">20+ reps</span></div>
+    <div class="li"><span>Then ramp back: goblet/box squat light, then barbell, add load over weeks <span class="why">· not straight to heavy</span></span><span class="rx">weeks</span></div>
+  </div>
+
+  <div class="section-label">Right cuff → heavier upper (past ~65%)</div>
+  <div class="list">
+    <div class="li"><span>Empty-can / full-can and overhead reach, pain-free full range <span class="why">· range</span></span><span class="rx">no pain</span></div>
+    <div class="li"><span>No night pain, no ache with daily overhead tasks <span class="why">· irritation</span></span><span class="rx">clean</span></div>
+    <div class="li"><span>Band external rotation strong and even right vs left <span class="why">· cuff strength</span></span><span class="rx">symmetrical</span></div>
+    <div class="li"><span>~2 weeks of ~65% higher-rep pressing with no next-day ache <span class="why">· tolerance</span></span><span class="rx">2 wks clean</span></div>
+    <div class="li"><span>Then nudge load ~5% at a time back toward RPE 7–8 top sets <span class="why">· watch symptoms</span></span><span class="rx">gradual</span></div>
+  </div>
+  <div class="note">If a test is pain-free and strong, progress that lift. If not, hold it another couple of weeks and keep the rehab daily. One PT check-in can confirm the go-ahead if you are unsure.</div>
+</div>
+
+<div class="foot">Extracted from fall_bulk_plan.md + physical_therapy.md · training only · tap exercises to expand.</div>
+
+</body>
+</html>
