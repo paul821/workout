@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fall Bulk — Training</title>
+<title>Mini-Cut — Training</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,7 +38,7 @@
   #t-lb:checked ~ .tabs label[for="t-lb"],
   #t-ub:checked ~ .tabs label[for="t-ub"],
   #t-d5:checked ~ .tabs label[for="t-d5"],
-  #t-cardio:checked ~ .tabs label[for="t-cardio"],
+  #t-daily:checked ~ .tabs label[for="t-daily"],
   #t-ready:checked ~ .tabs label[for="t-ready"] { background:var(--accent); color:#0e0e0e; border-color:var(--accent); font-weight:500; }
 
   .day { display:none; }
@@ -47,7 +47,7 @@
   #t-lb:checked ~ #lb,
   #t-ub:checked ~ #ub,
   #t-d5:checked ~ #d5,
-  #t-cardio:checked ~ #cardio,
+  #t-daily:checked ~ #daily,
   #t-ready:checked ~ #ready { display:block; }
   .day-head { margin-bottom:.3rem; }
   .day-title { font-size:19px; font-weight:700; letter-spacing:-0.01em; }
@@ -95,6 +95,32 @@
   .note b { color:var(--text); font-weight:500; }
   .foot { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); margin-top:2.5rem;
     border-top:1px solid var(--border); padding-top:1rem; }
+
+  .rules { list-style:none; font-family:'DM Mono',monospace; font-size:11px; color:var(--muted); background:var(--bg3);
+    border-left:2px solid var(--accent2); border-radius:6px; padding:8px 11px; margin-bottom:1.2rem; line-height:1.65; }
+  .rules li { padding:3px 0; }
+  .rules b { color:var(--text); font-weight:500; }
+  .fig { display:block; background:var(--bg); border:1px solid var(--border); border-radius:8px; margin:.7rem 0 .2rem; padding:4px 6px 6px; }
+  .fig svg { display:block; width:100%; max-width:340px; height:auto; margin:0 auto; }
+  .fig-sm { display:inline-block; width:58px; flex-shrink:0; margin:0; padding:1px; border-radius:5px; vertical-align:middle; }
+  .fig-sm svg { max-width:none; }
+  .fig-cap { font-family:'DM Mono',monospace; font-size:10px; color:var(--muted); text-align:center; margin-top:3px; }
+  .fp { fill:none; stroke:#3a3936; stroke-width:2; stroke-linecap:round; }
+  .ff { fill:none; stroke:#5d5a55; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+  .fn { fill:none; stroke:var(--text); stroke-width:4.5; stroke-linecap:round; stroke-linejoin:round; }
+  .fh { fill:var(--text); }
+  .fc { stroke:var(--accent2); stroke-width:1.4; stroke-dasharray:3 3; }
+  .fe { fill:var(--accent); }
+  .fpad { fill:#8a8780; }
+  .fhold { font-family:'DM Mono',monospace; font-size:11px; fill:var(--accent); animation:blink 1.2s steps(2,start) infinite; }
+  @keyframes blink { to { visibility:hidden; } }
+  .li.has-fig { justify-content:flex-start; align-items:center; }
+  .li.has-fig .li-txt { flex:1; }
+  .vid { display:inline-block; font-family:'DM Mono',monospace; font-size:10px; color:var(--accent); text-decoration:none;
+    border:1px solid var(--border); border-radius:100px; padding:3px 9px; margin:.5rem 0 .1rem; }
+  .vid:hover { border-color:var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .fhold { animation:none; } }
+  @media (max-width:520px) { .ex summary { flex-wrap:wrap; row-gap:4px; } .ex-name { flex:1 1 100%; } .ex-meta { white-space:normal; flex:1; } }
 </style>
 </head>
 <body>
@@ -104,20 +130,24 @@
 <input type="radio" name="day" id="t-lb" class="tabin">
 <input type="radio" name="day" id="t-ub" class="tabin">
 <input type="radio" name="day" id="t-d5" class="tabin">
-<input type="radio" name="day" id="t-cardio" class="tabin">
+<input type="radio" name="day" id="t-daily" class="tabin">
 <input type="radio" name="day" id="t-ready" class="tabin">
 
 <div class="header">
   <div class="header-top">
-    <h1>Fall Bulk — Training</h1>
+    <h1>Mini-Cut — Training</h1>
     <span class="pill">4-DAY UPPER/LOWER</span>
   </div>
-  <p class="header-sub">Mon Lower A · Tue Upper A · Thu Lower B · Fri Upper B · most muscles 2×/week</p>
+  <p class="header-sub">Mon Lower A · Tue Upper A · Thu Lower B · Fri Upper B · Sat Day 5 (optional) · Daily at home</p>
 </div>
 
-<div class="gates">
-  <b>Current phase (PT):</b> hold barbell squats &amp; deadlifts — ankle instability. Knees and ankle (Dec): both knee tendons hurt on squats even at 45 lb, and the right ankle pinches when it bends forward, so hack squat and leg press stay paused and back squats stay at the empty bar or close to it. Quads come from isometric leg-extension holds and the bike, with the shins kept near vertical on every leg lift. Keep running your Sword ankle program, and tell them about the inner-ankle ache on walks and the front-of-ankle pinch. Upper body at <b>~65% 1RM, higher reps</b>, no heavy top sets, until the right rotator cuff settles. No running yet · no chalk, use straps · tap any exercise for options; see the <b>Ready?</b> tab for how you'll know it's time to progress. <b>Progressive overload:</b> log your loads and beat them over 8–12 weeks — heavy on rows and pulldowns, higher-rep with a hard squeeze on the laggards (chest, rear delts, calves, triceps). <b>Back-width priority:</b> about 16 hard lat sets a week across Upper A, Upper B, and Lower B, so protect them when time runs short.
-</div>
+<ul class="rules">
+  <li><b>Pain rule:</b> up to 3/10 during a set and gone by the next morning is fine. More than that, cut the range or the load. The teardrop burn counts too: if it stops you, lower the weight.</li>
+  <li><b>Knees and ankle:</b> hack squat, leg press, and the deadlift stay paused, and squats stay at the empty bar. No running yet; walking is fine. Keep running Sword, and send them every spot from the Dec jog: the front and outer right ankle, the inner arch, and the inner sides of both knees.</li>
+  <li><b>Right cuff, right wrist, left lower back:</b> upper body at about 65% of max for 10–15 reps with no grinders. Press with palms facing in. No RDLs or rack pulls until the lower back is quiet.</li>
+  <li><b>Priorities:</b> back width (about 16 hard lat sets a week), upper chest, rear delts, triceps long head. Log your loads and beat them.</li>
+  <li><b>Cut:</b> about 2,050 kcal and 8,000 steps a day; the walk to the gym counts. Straps, no chalk. Do the <b>Daily</b> tab at home, and tap any exercise for a diagram, cues, swaps, and a demo.</li>
+</ul>
 
 <div class="tabs">
   <label for="t-la">Lower A</label>
@@ -125,497 +155,511 @@
   <label for="t-lb">Lower B</label>
   <label for="t-ub">Upper B</label>
   <label for="t-d5">Day 5</label>
-  <label for="t-cardio">Cardio?</label>
+  <label for="t-daily">Daily</label>
   <label for="t-ready">Ready?</label>
 </div>
 
-<!-- LOWER A -->
+<!-- LA -->
 <div class="day" id="la">
-  <div class="day-head"><div class="day-title">Lower A — Squat focus</div><div class="day-focus">Monday</div></div>
-  <div class="section-label warm-l">Warm-up</div>
-  <div class="list">
-    <div class="li"><span>Bike, seat high enough that the knee stays slightly bent at the bottom <span class="why">· knees / quads, easy</span></span><span class="rx">8–10 min</span></div>
-    <div class="li"><span>Banded ankle, 4-way: foot up (DF), down (PF), in (inv), out (ev) <span class="why">· ankle stability</span></span><span class="rx">2×15 ea</span></div>
-    <div class="li"><span>Bent-knee + straight-leg calf raise <span class="why">· calves / shins</span></span><span class="rx">2×12 ea</span></div>
-    <div class="li"><span>Single-leg balance <span class="why">· ankle</span></span><span class="rx">2×30s/side</span></div>
-    <div class="li"><span>Banded monster walk <span class="why">· glute med</span></span><span class="rx">2×15 steps</span></div>
-    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
-  </div>
-  <div class="section-label">Main</div>
-  <p class="note" style="margin:0 0 12px">Knee and ankle phase: deadlifts stay parked, hack squat and leg press stay paused, and back squats run at the empty bar or close to it, because both knee tendons hurt on squats even at 45 lb and the hack squat pinches the right ankle. Quads get isometric leg-extension holds, which load the knee tendons with far less burn than long sets. Glutes and hamstrings come from hip thrusts, light RDLs, and curls. Pain up to about 3/10 that is gone by the next morning is fine; above that, or worse the next day, cut the range or the load. The "hold" lifts stay listed for when the knees and ankle clear (see Ready?).</p>
-
-  <details class="ex"><summary><span class="ex-name">Back Squat, empty bar</span><span class="ex-meta">3×8 · 45–65 lb · 3 s down</span><span class="badge skip">light only</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it hurts</span><span class="fld-v">Pain above 3/10 during the set, or pain still there the next morning, means two weeks of leg-extension holds only, then try the empty bar again.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Wide grip, hands well outside the shoulders, so neither shoulder hurts under the bar. Squat to a box or bench at about parallel and sit back onto it, which keeps the shins more upright and takes load off the knee tendons. Take 3 s on the way down. Grip the floor with all ten toes so the right ankle does not roll, and brace with the ribs stacked over the hips.</span></div>
-      <div class="fld"><span class="fld-k">Next</span><span class="fld-v">Add 5–10 lb only after two sessions in a row at 3/10 or less with nothing the next morning. Stay under about 95 lb until the Ready? knee checks are clean.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Do it right after the bike warm-up. On a short day, drop it before the holds.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Goblet squat to a box 3×10.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Romanian Deadlift</span><span class="ex-meta">3×10 · RPE 7 · light</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">DB RDL, or a rack pull / RDL off a squat rack's knee-level safety bars. No chalk on site — use straps.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Hips back, soft knees, bar dragging the thighs, flat back, feel the hamstring stretch and stop there. Keep it light and pain-free: the knees stay soft and still, so the hips do the work. Grip the floor with all ten toes and keep weight on the big toe, little toe, and heel, so the right arch does not cave. Do one light set first, since your first working set is the one that bugs the lower back and knees. If the left lower back still hurts from bench, skip RDLs until it is gone.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB RDL 3×12.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Leg Extension, isometric hold</span><span class="ex-meta">5×30–45 s · ~7/10 effort</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">The leg-ext/leg-curl combo machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Set the knee about halfway (~60° bent) and push into the pad at about 7/10 effort for the whole hold, then rest 1–2 min. Isometric holds load the knee tendons and often ease tendon pain within a few sessions, with much less burn than sets of 12–15. Pad on the lower shin; the ankle carries no load. Pain should stay at 3/10 or below and usually drops during the holds.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. This is the main knee and quad work right now.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Wall sit at ~60° knee bend, 4×30–45 s.</span></div>
-      <div class="fld"><span class="fld-k">Next</span><span class="fld-v">After 2 weeks at 3/10 pain or less: slow reps, 3×8–10, 3 s up and 3 s down, from 90° to 45° bent, heavy enough to stop 2 reps short of failure. Shorter sets build up less burn than 12–15.</span></div>
-      <div class="fld"><span class="fld-k">Return</span><span class="fld-v">Once slow reps are pain-free for 2 weeks, try the pendulum squat light, feet high on the platform so the shins stay near vertical, stopping at about 90°.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Hip Thrust Machine (plate-loaded)</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Barbell hip thrust or the glute-press machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Belt across the hip bones, feet set so the shins are vertical at the top. Chin tucked, ribs down, full lockout squeeze, brief pause at the top. The knee barely moves, so the glutes take over the lower-body work while the knees recover.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Single-leg glute bridge 3×15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Seated Leg Curl</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Lying leg curl or the leg-ext/leg-curl combo machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Control the negative, full range, no bouncing. Let the foot relax and point slightly down, and never pull the toes up. Set the pad on the lower calf just above the heel. Both keep the front of your right ankle from pinching.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Nordic or band curl 3×10.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Weighted Hanging Leg Raise</span><span class="ex-meta">3×10–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Captain's-chair or crunch machine; lying leg raise on a mat.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Posterior pelvic tilt, no swinging, control the way down.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Lying leg raise 3×15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Calf raise</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Seated or standing calf machine, or the leg-press calf press. Use the stable machine, not single-leg free raises, while the ankle is unstable.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Calves are a lagging area, so add frequency: this on both lower days plus Day 5 gets you ~3×/week. Full stretch at the bottom, pause at the top, high reps. Ankle-safe on the machine.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — quick, and frequency is the whole point.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Two-leg bodyweight calf raise 3×20, hand on a wall for balance.</span></div>
-    </div></details>
-
-  <div class="section-label rehab-l">At home, after the walk</div>
-  <div class="list">
-    <div class="li"><span>Tibialis raise (toes-up, back to wall) <span class="why">· front shin</span></span><span class="rx">3×15–25</span></div>
-    <div class="li"><span>Dead bug (posterior-tilt cue) <span class="why">· anti-APT core</span></span><span class="rx">3×8/side</span></div>
-    <div class="li"><span>Kneeling hip-flexor / couch stretch <span class="why">· anti-APT hips</span></span><span class="rx">2×30s/side</span></div>
-  </div>
-  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+  <div class="day-head"><div class="day-title">Lower A — Quads and hamstrings</div><div class="day-focus">Monday</div></div>
+<div class="section-label warm-l">Warm-up</div>
+<div class="list">
+<div class="li has-fig"><span class="fig fig-sm" data-fig="bike"></span><span class="li-txt">Bike, seat high enough that the knee stays slightly bent at the bottom <span class="why">· knees, easy</span></span><span class="rx">8–10 min</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="ankle4"></span><span class="li-txt">Ankle, 4-way band or your Sword exercises <span class="why">· ankle</span></span><span class="rx">2×15 each</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="monster"></span><span class="li-txt">Banded monster walk, band at the knees <span class="why">· right knee cave</span></span><span class="rx">2×15 steps</span></div>
+<div class="li has-fig"><span class="fig-sm"></span><span class="li-txt">Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+</div>
+<div class="section-label">Main</div>
+<p class="note" style="margin:0 0 12px">Order: box squat, holds, hip thrust, then the rest. About 50 minutes.</p>
+<details class="ex"><summary><span class="ex-name">Box Squat, empty bar</span><span class="ex-meta">3×8 · 45–65 lb · 3 s down</span><span class="badge skip">light only</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="boxsquat"></div><a class="vid" href="https://www.youtube.com/results?search_query=box+squat+to+a+bench+technique" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Wide grip, hands well outside the shoulders, so neither shoulder hurts under the bar. Sit back onto a box or bench at about parallel, which keeps the shins steep and takes load off the knee tendons. 3 s on the way down. Grip the floor with all ten toes and push the right knee out over the second toe, since it caves on the single-leg test.</span></div><div class="fld"><span class="fld-k taken">If it hurts</span><span class="fld-v">Pain above 3/10, or pain still there the next morning, means two weeks of holds only, then try the empty bar again.</span></div><div class="fld"><span class="fld-k">Next</span><span class="fld-v">Add 5–10 lb only after two sessions in a row at 3/10 or less with nothing the next morning. Stay under about 95 lb until the knee checks on the Ready? tab pass.</span></div><div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Do it right after the warm-up. On a short day, drop it before the holds.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Goblet squat to a box 3×10.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Leg Extension, heavy hold</span><span class="ex-meta">6×15–20 s · ~8/10 effort</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="legext"></div><a class="vid" href="https://www.youtube.com/results?search_query=isometric+leg+extension+hold+patellar+tendon" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">How</span><span class="fld-v">No reps. Lift the pad about a third of the way up (knee about 60° bent) and hold it still for 15–20 s, then rest 2 min. If 160 lb is your weight for 3×12, start the holds around 120 lb and move it so the last few seconds feel like 8/10.</span></div><div class="fld"><span class="fld-k">Why short and heavy</span><span class="fld-v">Your knee tendons respond to heavy load, while the teardrop burn builds with time under tension. Short heavy holds give the tendon the load and keep the burn down. If the burn still stops you, drop 20 lb. If it is still too much, skip leg extensions entirely and let the bike and box squat carry the quads.</span></div><div class="fld"><span class="fld-k">Next</span><span class="fld-v">After 2 weeks at 3/10 pain or less, switch to slow reps: 3×6–8, 3 s up and 3 s down, from 90° to 45° bent.</span></div><div class="fld"><span class="fld-k">Return</span><span class="fld-v">Once slow reps are pain-free for 2 weeks, try the pendulum squat light, feet high so the shins stay near vertical, to about 90°.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Wall sit at about 60° knee bend, 6×20 s.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Hip Thrust Machine (plate-loaded)</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="hipthrust"></div><a class="vid" href="https://www.youtube.com/results?search_query=plate+loaded+hip+thrust+machine+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k taken">If it's taken</span><span class="fld-v">Barbell hip thrust or the glute-press machine.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Belt across the hip bones, feet set so the shins are vertical at the top. Chin tucked and ribs down, so the hips lift without arching the lower back, then squeeze and pause at the top. The knee barely moves, so the glutes carry the lower-body work while the knees recover.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Single-leg glute bridge 3×15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Kickstand RDL (single-leg)</span><span class="ex-meta">3×8/side · RPE 7 · light</span><span class="badge hold">after back settles</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="ksrdl"></div><a class="vid" href="https://www.youtube.com/results?search_query=kickstand+rdl+b+stance+romanian+deadlift" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Start</span><span class="fld-v">Skip it until your left lower back is quiet, then start light, one DB in the hand opposite the working leg.</span></div><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Trains the right ankle and the glute that stops the right knee caving. The back toe stays on the floor, so you never balance fully on the sore ankle.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Working foot flat, other foot a half step back on its toes. Hips back, flat back, soft knee, stop at the hamstring stretch. Grip the floor with all ten toes and keep the arch up.</span></div><div class="fld"><span class="fld-k">Later</span><span class="fld-v">Once the ankle checks pass, lift the back foot off the floor.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Same with a backpack.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Seated Leg Curl</span><span class="ex-meta">3×10–15 · RPE 8–9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="legcurl"></div><a class="vid" href="https://www.youtube.com/results?search_query=seated+leg+curl+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Pad on the lower calf just above the heel. Let the foot relax and point slightly down, and never pull the toes up, which pinches the front of your right ankle. Slow on the way back.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band leg curl 3×12.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Captain's Chair Knee Raise</span><span class="ex-meta">3×10–15</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="captain"></div><a class="vid" href="https://www.youtube.com/results?search_query=captain%27s+chair+knee+raise+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Back flat on the pad, knees up toward the chest, then curl the hips up off the pad at the top. That last curl trains against the pelvic tilt. Lower slowly with no swing.</span></div><div class="fld"><span class="fld-k">Pecs working?</span><span class="fld-v">Normal. You press your elbows down into the pads to hold your torso still, and the pecs and lats do that pressing.</span></div><div class="fld"><span class="fld-k">Next</span><span class="fld-v">At 3×15, straighten the legs. Weighted raises come after that.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Lying knee raise 3×15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Calf Raise</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="calf"></div><a class="vid" href="https://www.youtube.com/results?search_query=calf+raise+full+range+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Seated or standing machine. Full stretch at the bottom, but stop the stretch before any pinch at the front of the right ankle. Pause at the top.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Two-leg calf raise off a step 3×20.</span></div></div></details>
 </div>
 
-<!-- UPPER A -->
+<!-- UA -->
 <div class="day" id="ua">
-  <div class="day-head"><div class="day-title">Upper A — Horizontal: press &amp; row</div><div class="day-focus">Tuesday</div></div>
-  <div class="section-label warm-l">Warm-up</div>
-  <div class="list">
-    <div class="li"><span>Band pull-apart <span class="why">· scap / posture</span></span><span class="rx">2×20</span></div>
-    <div class="li"><span>Band shoulder external rotation <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
-    <div class="li"><span>Scapular retraction (band or prone) <span class="why">· mid-trap</span></span><span class="rx">2×12</span></div>
-    <div class="li"><span>Doorway pec stretch <span class="why">· chest / posture</span></span><span class="rx">2×30s</span></div>
-    <div class="li"><span>Push-up plus (on the wall or a bench) <span class="why">· serratus</span></span><span class="rx">2×12</span></div>
-    <div class="li"><span>Seated upper-back stretch: arm across the opposite thigh, palm up, lean forward <span class="why">· rhomboids</span></span><span class="rx">2×30s/side</span></div>
-    <div class="li"><span>Thoracic extension: foam roller, bench edge, or cat-cow <span class="why">· upper back</span></span><span class="rx">2×10</span></div>
-    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
-  </div>
-  <div class="section-label">Main</div>
-  <p class="note" style="margin:0 0 12px">Cuff phase: everything at ~65% of your 1RM for higher reps (about 3×12–15 at RPE 7), no heavy top sets until the right cuff settles (see Ready?). <b>These are straight sets</b> — rest between them and push the working weight. That keeps your heart rate and fatigue down, which is what you want on a bulk. The trimmed list and the consolidated row (one machine, two grips) keep it near an hour. If you're tight on time, the lateral raise and face pull sit on the same cable tower, so run those two as one pair; leave the presses and the row on their own.</p>
-
-  <details class="ex"><summary><span class="ex-name">Incline Press (plate machine)</span><span class="ex-meta">3×12–15 · RPE 7–8 · lead-off</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Any other incline press machine, incline Smith, or the iso-lateral incline press. A low-to-high cable fly as a second upper-chest angle if you have time.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Your #1 lagging area, so lead the day with it while fresh. The cuff caps load, so keep it ~65% and sub-failure and win with reps and a hard mind-muscle squeeze, not weight. Set the seat so the handles hit upper-chest height, full stretch at the bottom.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — priority.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Incline push-up 3×12–15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Barbell Bench Press</span><span class="ex-meta">3×10 · RPE 6–7 · light</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Iso-lateral chest press, flat Smith, or a plate chest press.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Second press for mid/lower chest. Keep it light, about 95–115 lb, until the left lower back settles, since 4×10 at 135 strained it. Shoulder blades pinned and down, elbows ~45°, bar to the lower chest. Glutes stay on the bench and both feet sit flat and even; the arch comes from the upper back, with the lower back only slightly off the bench. Press the feet gently into the floor and never bridge the hips up. Stop 3–4 reps short of failure. If the lower back still hurts, run the incline machine and a DB press instead until it clears. Wrist: set the bar low in the palm, right over the forearm bones, with the wrist stacked straight; wrist wraps help. If the wrist still hurts, swap to a neutral-grip DB press.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Cut a set here first if you're running long — the incline machine already covered the priority.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB floor press or push-up 3×8–12.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Machine Row — two grips</span><span class="ex-meta">flared 3×8–12 · tucked 3×10–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Any chest-supported / seal / Nautilus Leverage row machine — the one that lets you switch grips.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">One machine, two grips, for mid-back thickness and lat width. Elbows flared wide with a pronated grip first (upper back, rhomboids, rear delt), then elbows tucked with a closer or neutral grip, pulling toward the hip (lower lats, the part that fills out the wings). Chest on the pad, lead with the elbows, hard squeeze and pause. Load it and add weight or a rep most weeks — rows are cuff-safe.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. The back is the priority. If short, drop one flared set and keep all the tucked sets.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB row, both grips, 3×10–12.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Straight-Arm Cable Pulldown</span><span class="ex-meta">3×12–15 · RPE 8–9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Any high pulley with a rope or straight bar, or a machine pullover.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Trains the lats with the biceps out of it, which matters because your biceps tend to take over pulls. High pulley, slight hip hinge, soft elbows that stay fixed. Sweep from eye height down to the thighs, squeeze hard, then take a full stretch at the top. Right cuff: shorten the top of the range if the shoulder pinches.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. Drop to 2 sets if you're over time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band straight-arm pulldown 3×15–20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Cable Lateral Raise</span><span class="ex-meta">4×12–20 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Side lateral-raise machine, or a DB lateral if the cable is busy.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Cable keeps tension on the side delt through the whole range. Low pulley, slight forward lean, lead with the elbow, don't shrug the trap up. Thumbs neutral or slightly up, never thumbs-down, to protect the right cuff.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Optional time-saver: pair this with the face pull at the same tower. Drop to 2 sets if you're over time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lateral raise 3×20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Single-Arm Cable Face Pull</span><span class="ex-meta">3×12–15/side · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Reverse pec-deck, band pull-apart, or one of the other 4+ cable stations.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Rear-delt / posture priority. Single handle on a high-to-mid pulley, pull toward the same-side ear, thumb back, finish with external rotation. One arm at a time lets the shoulder rotate further.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — it doubles as cuff/posture work. Same tower as the lateral raise, so pair them if you want the time back.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band rear-delt fly 3×20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Overhead Rope Triceps Extension</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">DB overhead extension or another cable station.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Rope on a low or mid pulley, facing away, elbows in and high beside the head. Let the rope sink until the triceps stretch fully, then extend and spread the rope at the top. Arms overhead stretch the long head, which is the part you want to grow. If the overhead position bugs the right shoulder, lean forward more or drop back to rope pushdowns.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep, since the long head is the lagging part.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band overhead extension 3×15.</span></div>
-    </div></details>
-
-  <div class="section-label rehab-l">At home, after the walk</div>
-  <div class="list">
-    <div class="li"><span>Serratus activation at wall with foam roll <span class="why">· serratus</span></span><span class="rx">3×12</span></div>
-    <div class="li"><span>Bird dog <span class="why">· core / hip</span></span><span class="rx">3×8/side</span></div>
-    <div class="li"><span>Prone W scapular retraction <span class="why">· lower trap</span></span><span class="rx">3×12</span></div>
-    <div class="li"><span>Isometric external rotation: elbow at your side, press the back of the hand into a doorframe at ~5/10 effort <span class="why">· right cuff tendons</span></span><span class="rx">3×30s/side</span></div>
-  </div>
-  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+  <div class="day-head"><div class="day-title">Upper A — Chest and back</div><div class="day-focus">Tuesday</div></div>
+<div class="section-label warm-l">Warm-up</div>
+<div class="list">
+<div class="li has-fig"><span class="fig fig-sm" data-fig="pullapart"></span><span class="li-txt">Band pull-apart <span class="why">· upper back</span></span><span class="rx">2×20</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="extrot"></span><span class="li-txt">Band external rotation, elbow at your side <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="pushplus"></span><span class="li-txt">Push-up plus on the wall <span class="why">· serratus</span></span><span class="rx">2×12</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="pecminor"></span><span class="li-txt">Pec minor stretch in a doorway, arm high <span class="why">· rounded shoulders</span></span><span class="rx">2×30 s/side</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="ubstretch"></span><span class="li-txt">Seated upper-back stretch, arm across the opposite thigh <span class="why">· rhomboids</span></span><span class="rx">30 s/side</span></div>
+<div class="li has-fig"><span class="fig-sm"></span><span class="li-txt">Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+</div>
+<div class="section-label">Main</div>
+<p class="note" style="margin:0 0 12px">Straight sets: rest between them and push the weight. The lateral raise and face pull share a cable tower, so pair them if you are short on time.</p>
+<details class="ex"><summary><span class="ex-name">Incline Press (plate machine)</span><span class="ex-meta">3×10–15 · RPE 8 · lead-off</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="incline"></div><a class="vid" href="https://www.youtube.com/results?search_query=incline+chest+press+machine+upper+chest+setup" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Setup</span><span class="fld-v">If the seat or bench adjusts, set it low, about 15–30°. Anything steeper turns it into a shoulder press. Set the seat so the handles start level with your upper chest.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Pin your shoulder blades back and down before the first rep and keep them there. Elbows about 45–60° from your sides. Stop just short of lockout so the shoulders do not roll forward, and think about bringing the elbows toward each other. If you still feel it mostly in the front delts, lower the angle and the load.</span></div><div class="fld"><span class="fld-k">Extra</span><span class="fld-v">A low-to-high cable fly for 2×12–15 hits the upper chest with very little front delt, if you have time.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Incline push-up 3×12–15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">DB Press, neutral grip</span><span class="ex-meta">3×10–12 · RPE 7–8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="dbpress"></div><a class="vid" href="https://www.youtube.com/results?search_query=neutral+grip+dumbbell+bench+press" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Your right wrist hurts when it bends back under load. Palms facing each other keep it straight.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Flat or low incline. Glutes on the bench, both feet flat and even, and the arch in your upper back, which protects the left lower back. Lower to the chest, press up and slightly in.</span></div><div class="fld"><span class="fld-k">Barbell bench</span><span class="fld-v">Fine as a swap if the wrist is quiet: about 95–115 lb, bar low in the palm over the forearm bones, wrist wraps.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Push-ups on handles or fists 3×10–15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Machine Row, two grips</span><span class="ex-meta">flared 3×8–12 · tucked 3×10–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="mrow"></div><a class="vid" href="https://www.youtube.com/results?search_query=chest+supported+machine+row+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Chest on the pad. Elbows flared wide with an overhand grip first for the upper back and rear delts, then elbows tucked with a neutral grip, pulling toward the hip for the lower lats. Squeeze and pause each rep. Add weight or a rep most weeks.</span></div><div class="fld"><span class="fld-k">Busy</span><span class="fld-v">If short, drop one flared set and keep the tucked sets.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB row, both grips, 3×10–12.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Straight-Arm Cable Pulldown</span><span class="ex-meta">3×12–15 · RPE 8–9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="sapd"></div><a class="vid" href="https://www.youtube.com/results?search_query=straight+arm+cable+pulldown+lats" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">High pulley, slight hip hinge, soft elbows that stay fixed. Sweep from eye height down to the thighs, squeeze, then take a full stretch at the top. This trains the lats with the biceps out of it.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band straight-arm pulldown 3×15–20.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Cable Lateral Raise, leaning</span><span class="ex-meta">4×12–20 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="clat"></div><a class="vid" href="https://www.youtube.com/results?search_query=lean+away+cable+lateral+raise" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Hold the post with the free hand and lean away. Cable from the low pulley across the front of your body. Lead with the elbow and stop at shoulder height without shrugging. Thumbs neutral or slightly up, which protects the right cuff.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lateral raise 3×20.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Single-Arm Cable Face Pull</span><span class="ex-meta">3×12–15/side · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="facepull"></div><a class="vid" href="https://www.youtube.com/results?search_query=single+arm+cable+face+pull" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Single handle on a high-to-mid pulley. Pull toward the same-side ear with the thumb back and finish by rotating the hand up. One arm at a time lets the shoulder rotate further.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band face pull 3×20.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Overhead Rope Triceps Extension</span><span class="ex-meta">3×12–15 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="ohext"></div><a class="vid" href="https://www.youtube.com/results?search_query=overhead+cable+rope+triceps+extension+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Arm angle</span><span class="fld-v">Face away from a low pulley, staggered stance, torso leaning forward. Upper arms about 30° forward of vertical. Straight overhead pushes the shoulder blades to the end of their range, which is the likely source of the pain at the bottom of your shoulder blade.</span></div><div class="fld"><span class="fld-k">Range</span><span class="fld-v">Bend until the elbows are about 90°, hands behind the top of your head, and no lower. Full bending under load is what strains the elbow. Extend to just short of lockout and spread the rope.</span></div><div class="fld"><span class="fld-k">Load</span><span class="fld-v">A weight you can move for 12–15 reps without the elbows drifting. If the elbow or shoulder blade hurts, drop the weight first, then shorten the range.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band overhead extension 3×15.</span></div></div></details>
 </div>
 
-<!-- LOWER B -->
+<!-- LB -->
 <div class="day" id="lb">
-  <div class="day-head"><div class="day-title">Lower B — Knees, glutes, lats</div><div class="day-focus">Thursday</div></div>
-  <div class="section-label warm-l">Warm-up</div>
-  <div class="list">
-    <div class="li"><span>Bike, seat high enough that the knee stays slightly bent at the bottom <span class="why">· knees / quads, easy</span></span><span class="rx">8–10 min</span></div>
-    <div class="li"><span>Banded ankle, 4-way: foot up (DF), down (PF), in (inv), out (ev) <span class="why">· ankle stability</span></span><span class="rx">2×15 ea</span></div>
-    <div class="li"><span>Bent-knee + straight-leg calf raise <span class="why">· calves / shins</span></span><span class="rx">2×12 ea</span></div>
-    <div class="li"><span>Single-leg balance <span class="why">· ankle</span></span><span class="rx">2×30s/side</span></div>
-    <div class="li"><span>Banded monster walk <span class="why">· glute med</span></span><span class="rx">2×15 steps</span></div>
-    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
-  </div>
-  <div class="section-label">Main</div>
-  <p class="note" style="margin:0 0 12px">Knee and ankle phase: a short day, about 45 minutes. The leg-extension holds give the knee tendons a second weekly dose, hip thrusts and leg curls cover glutes and hamstrings, and one lat move plus abs fill the time the knees cannot use. The barbell deadlift stays parked and listed for when the ankle clears (see Ready?).</p>
-
-  <details class="ex"><summary><span class="ex-name">Conventional Deadlift</span><span class="ex-meta">on hold · ankle</span><span class="badge hold">hold</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">Do instead (on hold)</span><span class="fld-v">Deadlifts are parked for the ankle. Lean on hip thrust / glute press and the leg curls below; a light RDL only if it stays pain-free. The cues below are for when you return.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Bar over mid-foot, brace hard, push the floor away, hips and shoulders rise together. Keep it RPE 7–8, leave the grinders alone.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — main lift.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB or single-leg RDL 3×10.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Hip Thrust Machine (plate-loaded)</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Barbell hip thrust or the glute-press machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Belt across the hip bones, feet set so the shins are vertical at the top. Chin tucked, ribs down, full lockout squeeze, brief pause at the top.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. Glutes carry more of the lower-body work while the knees recover.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Single-leg glute bridge 3×15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Leg Extension, isometric hold</span><span class="ex-meta">4×30–45 s · ~7/10 effort</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">The leg-ext/leg-curl combo machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Same holds as Lower A: knee about halfway (~60° bent), about 7/10 effort, 1–2 min rest. A second weekly dose helps the knee tendons adapt.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Wall sit at ~60° knee bend, 4×30–45 s.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Lying Leg Curl</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Seated leg curl or the leg-ext/leg-curl combo.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Control, full range, hips down on the pad. Let the foot relax and point slightly down, and never pull the toes up. Set the pad on the lower calf just above the heel. Both keep the front of your right ankle from pinching.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band or Nordic curl 3×10.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Single-Arm Cable Pulldown (seated)</span><span class="ex-meta">3×10–12/side · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">One arm on the lat pulldown with a D-handle, or a single-arm machine high row.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Seated, handle overhead. Let the arm stretch all the way up so the shoulder blade rises. Pull the elbow down and back toward your hip, lean slightly toward the working side, and squeeze for a second. That path works the lower lat fibers hardest. Straps if your grip goes first.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. This is the third lat session of the week, and back width is the priority.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band single-arm pulldown from a door anchor 3×12/side.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Hip Abduction</span><span class="ex-meta">3×15 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Abductor/adductor machine, a cable, or a banded monster walk.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Glute med (your pronation driver). Slight forward lean, control both directions.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Banded monster walk 3×20 steps.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Machine Crunch</span><span class="ex-meta">3×10–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Cable crunch kneeling on a thick pad, but drop it if kneeling bothers the front of your knees.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Curl the ribs toward the pelvis, round down over the weight, and control the return. Crunches build the abs; the fat over them comes off with the deficit and the steps.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Weighted crunch or plank, 3 sets.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Calf raise</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Seated or standing calf machine, or the leg-press calf press. Use the stable machine, not single-leg free raises, while the ankle is unstable.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Calves are a lagging area, so add frequency: this on both lower days plus Day 5 gets you ~3×/week. Full stretch at the bottom, pause at the top, high reps. Ankle-safe on the machine.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — quick, and frequency is the whole point.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Two-leg bodyweight calf raise 3×20, hand on a wall for balance.</span></div>
-    </div></details>
-
-  <div class="section-label rehab-l">At home, after the walk</div>
-  <div class="list">
-    <div class="li"><span>Short-foot / toe splay <span class="why">· arch / pronation</span></span><span class="rx">2×10</span></div>
-    <div class="li"><span>Tibialis raise (toes-up, back to wall) <span class="why">· front shin</span></span><span class="rx">3×15–25</span></div>
-    <div class="li"><span>Kneeling hip-flexor / couch stretch <span class="why">· anti-APT hips</span></span><span class="rx">2×30s/side</span></div>
-  </div>
-  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+  <div class="day-head"><div class="day-title">Lower B — Glutes, knees, lats</div><div class="day-focus">Thursday</div></div>
+<div class="section-label warm-l">Warm-up</div>
+<div class="list">
+<div class="li has-fig"><span class="fig fig-sm" data-fig="bike"></span><span class="li-txt">Bike, seat high enough that the knee stays slightly bent at the bottom <span class="why">· knees, easy</span></span><span class="rx">8–10 min</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="ankle4"></span><span class="li-txt">Ankle, 4-way band or your Sword exercises <span class="why">· ankle</span></span><span class="rx">2×15 each</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="monster"></span><span class="li-txt">Banded monster walk, band at the knees <span class="why">· right knee cave</span></span><span class="rx">2×15 steps</span></div>
+<div class="li has-fig"><span class="fig-sm"></span><span class="li-txt">Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+</div>
+<div class="section-label">Main</div>
+<p class="note" style="margin:0 0 12px">A short day, about 45 minutes. The holds give the knee tendons a second weekly dose, and the lat and ab work use the time the knees cannot.</p>
+<details class="ex"><summary><span class="ex-name">Rack Pull, above the knee</span><span class="ex-meta">3×6–8 · RPE 7</span><span class="badge hold">after back settles</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="rackpull"></div><a class="vid" href="https://www.youtube.com/results?search_query=above+the+knee+rack+pull+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Start</span><span class="fld-v">Skip it until your left lower back is quiet, then start light. It replaces the deadlift, since it barely bends the knees or ankles.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Pins or safeties set so the bar starts just above the knee. Hinge with a flat back, push the floor away, and finish by squeezing the glutes without leaning back. Use straps.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB RDL 3×10.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Hip Thrust Machine (plate-loaded)</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="hipthrust"></div><a class="vid" href="https://www.youtube.com/results?search_query=plate+loaded+hip+thrust+machine+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Same as Lower A: belt on the hip bones, shins vertical at the top, chin tucked, ribs down, pause at the top.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Single-leg glute bridge 3×15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Leg Extension, heavy hold</span><span class="ex-meta">5×15–20 s · ~8/10 effort</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="legext"></div><a class="vid" href="https://www.youtube.com/results?search_query=isometric+leg+extension+hold+patellar+tendon" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">How</span><span class="fld-v">Same holds as Lower A, one fewer set. A second weekly dose helps the tendons adapt.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Wall sit 5×20 s.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Lying Leg Curl</span><span class="ex-meta">3×10–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="lycurl"></div><a class="vid" href="https://www.youtube.com/results?search_query=lying+leg+curl+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Hips down on the pad, pad just above the heel, toes relaxed and pointed slightly.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band leg curl 3×12.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Single-Arm Cable Pulldown</span><span class="ex-meta">3×10–12/side · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="sapulldown"></div><a class="vid" href="https://www.youtube.com/results?search_query=single+arm+lat+pulldown+d+handle" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">What it is</span><span class="fld-v">A lat pulldown with a D-handle, one arm at a time. Using one arm lets the elbow travel down to the hip with a bigger stretch at the top.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Let the arm stretch all the way up. Pull the elbow down and back to the hip, lean slightly toward the working side, and squeeze for a second. Straps if the grip goes first.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band single-arm pulldown 3×12/side.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Hip Abduction</span><span class="ex-meta">3×15 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="abduct"></div><a class="vid" href="https://www.youtube.com/results?search_query=hip+abduction+machine+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Trains the glute med, the muscle that stops your right knee from caving.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Slight forward lean, control both ways, pause at the widest point.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Banded monster walk 3×20 steps.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Machine Crunch</span><span class="ex-meta">3×10–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="crunch"></div><a class="vid" href="https://www.youtube.com/results?search_query=ab+crunch+machine+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Curl the ribs toward the pelvis and control the return. Crunches build the abs, and the deficit and steps take the fat off them.</span></div><div class="fld"><span class="fld-k taken">If it's taken</span><span class="fld-v">Cable crunch on a thick pad, but drop it if kneeling bothers your knees.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Dead bug or plank, 3 sets.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Calf Raise</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="calf"></div><a class="vid" href="https://www.youtube.com/results?search_query=calf+raise+full+range+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Same as Lower A.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Two-leg calf raise off a step 3×20.</span></div></div></details>
 </div>
 
-<!-- UPPER B -->
+<!-- UB -->
 <div class="day" id="ub">
-  <div class="day-head"><div class="day-title">Upper B — Vertical: overhead &amp; pull-up</div><div class="day-focus">Friday</div></div>
-  <div class="section-label warm-l">Warm-up</div>
-  <div class="list">
-    <div class="li"><span>Band pull-apart <span class="why">· scap / posture</span></span><span class="rx">2×20</span></div>
-    <div class="li"><span>Band shoulder external rotation <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
-    <div class="li"><span>Scapular retraction (band or prone) <span class="why">· mid-trap</span></span><span class="rx">2×12</span></div>
-    <div class="li"><span>Doorway pec stretch <span class="why">· chest / posture</span></span><span class="rx">2×30s</span></div>
-    <div class="li"><span>Push-up plus (on the wall or a bench) <span class="why">· serratus</span></span><span class="rx">2×12</span></div>
-    <div class="li"><span>Seated upper-back stretch: arm across the opposite thigh, palm up, lean forward <span class="why">· rhomboids</span></span><span class="rx">2×30s/side</span></div>
-    <div class="li"><span>Thoracic extension: foam roller, bench edge, or cat-cow <span class="why">· upper back</span></span><span class="rx">2×10</span></div>
-    <div class="li"><span>Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
-  </div>
-  <div class="section-label">Main</div>
-  <p class="note" style="margin:0 0 12px">Cuff phase: everything at ~65% of your 1RM for higher reps (about 3×12–15 at RPE 7), no heavy top sets until the right cuff settles (see Ready?). <b>These are straight sets</b> — rest and push the load, keep the heart rate down. It's trimmed to the essentials to land near an hour: the dip is the first to cut when you're short, and the lat pulldown stays because back width is the priority. The pull-up and press share the power rack, so alternate those two if you want. For more time back, the lateral raise and reverse pec-deck are both light delt work and can run as one pair.</p>
-
-  <details class="ex"><summary><span class="ex-name">Pull-Up</span><span class="ex-meta">4×6–10 · bodyweight/assist</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Pull-up bar on any of the five racks; chin/dip-assist machine, or a band looped over the bar, if you fall short of the reps; any lat pulldown as a swap.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Bodyweight for now — you are not strong enough to add plates yet, so band-assist to hit the reps rather than grinding singles, and add load later once you own clean sets (see Ready?). Use a neutral or shoulder-width grip, which is easier on the right cuff. Full hang, drive the elbows down, chest to the bar, no kipping. If bar reps stay very low, run Lat Pulldown 4×8–10 as the main pull instead. Grip the bar at the base of your fingers instead of mid-palm, so the skin does not fold and tear, and file calluses down once a week. Use straps on pulldowns if your grip gives out before your back.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — main pull. Shares the power rack with the press, so alternate the two if you like.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band-assisted pull-up 3×10.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Standing Overhead Press</span><span class="ex-meta">3×6–8 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Barbell in the same rack; or a plate / selectorized shoulder-press machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Ribs down (no lean-back), squeeze glutes, bar finishes over mid-foot. Cuff-friendly: stop shy of failure.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. Same power rack as the pull-ups.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB shoulder press 3×10.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Lat Pulldown</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Leverage, plate, or fixed lat pulldown; a single-arm cable pulldown; the high pulley on a cable crossover with a bar.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Pick the grip that gives the fullest stretch without bothering the right cuff; extra-wide adds nothing. Chest up, full stretch at the top, drive the elbows to your sides and hips, no lean-back swing.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. Lat width is the top priority, so cut the dip first.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lat pulldown 3×15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">DB Lateral Raise</span><span class="ex-meta">3×15–20 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Side lateral-raise machine or a cable lateral.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Grab a lighter pair. Lead with the elbows, no trap shrug, control the lower. Thumbs neutral or slightly up, never thumbs-down, to protect the right cuff.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Optional time-saver: pair with the reverse pec-deck below (both light). Drop to 2 sets if over time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lateral raise 3×20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Reverse Pec-Deck</span><span class="ex-meta">4×15–20 · RPE 8–9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Cable face pull or a band rear-delt fly.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Rear delts are a stalled priority, so push the volume: 4 sets, high reps, last couple near failure. You can't ego-load these, so win on reps and a hard squeeze. Soft elbows, no momentum. Cuff-friendly.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — rear-delt volume is the point now. Pairs with the lateral raise if you want the time back.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band rear-delt fly 3×20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Incline DB Curl</span><span class="ex-meta">3×10–12 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Preacher bench, the bicep-curl machine, a cable, or the arm machine in the dumbbell zone.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Elbows back and pinned, full stretch at the bottom, no swinging.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — biceps.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band curl 3×15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Overhead Rope Triceps Extension</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">DB overhead extension or the tricep-press machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Rope on a low or mid pulley, facing away. Second overhead session of the week because your arms are biceps-dominant; the overhead angle biases the long head. Elbows in and high, full stretch overhead, moderate/high reps with a squeeze. It is elbow-driven so no real cuff stress, but if the overhead position bugs the shoulder, swap to rope pushdowns. Heavier close-grip or dips once the cuff clears.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — triceps are the lagging arm.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band overhead extension 3×15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Dip</span><span class="ex-meta">3×8–12 · bodyweight</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Dip machine or the chin/dip-assist machine (assist if bodyweight is too much); or the Nautilus Leverage decline press for the lower chest.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Bodyweight for now, add load later once stronger. Lean the torso forward for lower chest, controlled depth for shoulder comfort, don't overstretch the cuff at the bottom.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">First to go when you're out of time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Bench or parallel-bar dip 3×10–15.</span></div>
-    </div></details>
-
-  <div class="section-label rehab-l">At home, after the walk</div>
-  <div class="list">
-    <div class="li"><span>Serratus activation at wall with foam roll <span class="why">· serratus</span></span><span class="rx">3×12</span></div>
-    <div class="li"><span>Bird dog <span class="why">· core / hip</span></span><span class="rx">3×8/side</span></div>
-    <div class="li"><span>Thoracic extension: foam roller, bench edge, or cat-cow <span class="why">· upper back</span></span><span class="rx">2×10</span></div>
-  </div>
-  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+  <div class="day-head"><div class="day-title">Upper B — Shoulders and lats</div><div class="day-focus">Friday</div></div>
+<div class="section-label warm-l">Warm-up</div>
+<div class="list">
+<div class="li has-fig"><span class="fig fig-sm" data-fig="pullapart"></span><span class="li-txt">Band pull-apart <span class="why">· upper back</span></span><span class="rx">2×20</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="extrot"></span><span class="li-txt">Band external rotation, elbow at your side <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="pushplus"></span><span class="li-txt">Push-up plus on the wall <span class="why">· serratus</span></span><span class="rx">2×12</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="pecminor"></span><span class="li-txt">Pec minor stretch in a doorway, arm high <span class="why">· rounded shoulders</span></span><span class="rx">2×30 s/side</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="ubstretch"></span><span class="li-txt">Seated upper-back stretch, arm across the opposite thigh <span class="why">· rhomboids</span></span><span class="rx">30 s/side</span></div>
+<div class="li has-fig"><span class="fig-sm"></span><span class="li-txt">Ramp-up sets into the first lift <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+</div>
+<div class="section-label">Main</div>
+<p class="note" style="margin:0 0 12px">The rear delt fly and incline curl share a bench, so run them back to back. The dip is the first to cut.</p>
+<details class="ex"><summary><span class="ex-name">Pull-Up</span><span class="ex-meta">4×6–10 · band if needed</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="pullup"></div><a class="vid" href="https://www.youtube.com/results?search_query=pull+up+form+neutral+grip" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Neutral or shoulder-width grip, easier on the right cuff. Full hang, drive the elbows down to the ribs, no kipping. Band-assist to hit the reps. Grip the bar at the base of the fingers so the skin does not fold, and file calluses weekly.</span></div><div class="fld"><span class="fld-k taken">If reps stay low</span><span class="fld-v">Run the lat pulldown 4×8–10 as the main pull instead.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band-assisted pull-up 3×10.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Shoulder Press, neutral grip</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="spress"></div><a class="vid" href="https://www.youtube.com/results?search_query=seated+neutral+grip+dumbbell+shoulder+press" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Seated with palms facing in keeps the right wrist straight and the lower back off the hook, which a standing barbell press does not.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Seated DBs or the shoulder-press machine. Ribs down, back on the pad, press up and slightly back over the shoulders.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">DB shoulder press 3×10.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Lat Pulldown, mag grip</span><span class="ex-meta">3×8–12 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="latpd"></div><a class="vid" href="https://www.youtube.com/results?search_query=lat+pulldown+mag+grip" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Shoulder-width mag grip is the default, since it lets the elbows drive down to your sides. The wide grip shifts work to the upper back. Chest up, full stretch at the top, no swing.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lat pulldown 3×15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Cable Lateral Raise, leaning</span><span class="ex-meta">3×12–20 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="clat"></div><a class="vid" href="https://www.youtube.com/results?search_query=lean+away+cable+lateral+raise" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Dumbbells give almost no resistance at the bottom of the raise. The cable loads the whole range, which is why you feel it.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Same as Upper A.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band lateral raise 3×20.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Chest-Supported Rear Delt Fly</span><span class="ex-meta">4×12–20 · RPE 8–9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="rdfly"></div><a class="vid" href="https://www.youtube.com/results?search_query=chest+supported+dumbbell+rear+delt+fly+incline+bench" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Chest on an incline bench, light DBs hanging straight down. Raise out wide with soft elbows and squeeze the shoulder blades. The bench keeps all the load off your lower back.</span></div><div class="fld"><span class="fld-k">Flow</span><span class="fld-v">Same bench as the incline curl, so run them back to back.</span></div><div class="fld"><span class="fld-k taken">If it's taken</span><span class="fld-v">Reverse pec-deck.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band rear-delt fly 3×20.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Incline DB Curl</span><span class="ex-meta">3×10–12 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="icurl"></div><a class="vid" href="https://www.youtube.com/results?search_query=incline+dumbbell+curl+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Elbows stay back behind the torso, full stretch at the bottom, no swing.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band curl 3×15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Overhead Rope Triceps Extension</span><span class="ex-meta">3×12–15 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="ohext"></div><a class="vid" href="https://www.youtube.com/results?search_query=overhead+cable+rope+triceps+extension+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Same arm angle and range as Upper A: upper arms 30° forward of vertical, elbows to about 90°, short of lockout at the top.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band overhead extension 3×15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Dip</span><span class="ex-meta">3×8–12 · bodyweight</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="dip"></div><a class="vid" href="https://www.youtube.com/results?search_query=chest+dip+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Lean forward for the lower chest and stop before the shoulders stretch hard. Assisted machine if bodyweight is too much.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Bench dip 3×12.</span></div></div></details>
 </div>
 
-<!-- DAY 5 -->
+<!-- D5 -->
 <div class="day" id="d5">
-  <div class="day-head"><div class="day-title">Day 5 — pump &amp; patch</div><div class="day-focus">Saturday, optional · after Upper B</div></div>
-  <div class="note">Lowest-priority day, right after Upper B. Keep everything moderate and higher-rep, nothing to failure. Arms and calves recover fast, the rear-delt and tibialis work double as rehab, and none of it stresses the ankle or piles pressing on the cuff. First day to cut if recovery dips; upgrade it to a heavier chest or leg day once the ankle and cuff clear (see Ready?).</div>
-  <div class="section-label warm-l">Warm-up</div>
-  <div class="list">
-    <div class="li"><span>Band pull-apart <span class="why">· scap / posture</span></span><span class="rx">2×20</span></div>
-    <div class="li"><span>Band shoulder external rotation <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
-    <div class="li"><span>Calf raise + ankle circles <span class="why">· ankle / calf prime</span></span><span class="rx">2×15</span></div>
-    <div class="li"><span>Ramp-up set into the first move <span class="why">· groove it</span></span><span class="rx">work up</span></div>
-  </div>
-  <div class="section-label">Main</div>
-
-  <details class="ex"><summary><span class="ex-name">Hammer curl</span><span class="ex-meta">3×12–15 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Dumbbells (neutral grip), cable rope, or the bicep-curl / arm machine.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Neutral grip (thumbs up) hits the brachialis and forearm, which pushes the biceps up and is easy on the elbows and wrists. Elbows pinned, full stretch, no swinging.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — arms are the point of the day.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band curl 3×20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Wrist curl + reverse wrist curl</span><span class="ex-meta">2×15 each · slow lowering</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Dumbbells on a bench, or a cable with a straight bar.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Forearms on your thighs, wrists off the knees. Curl up, then take 3 s to lower. The palms-down curl loads the tendons on the outside of the elbow and the palms-up curl loads the inside. Go light: these build tendon tolerance for bench and pull-ups.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep. About five minutes.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band wrist curls 2×20 each.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Dead hang</span><span class="ex-meta">3×20–40 s</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Any pull-up bar.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Full grip, shoulders gently engaged so you do not hang loose on the joint. This builds the grip that gives out on pull-ups; add time before you add weight. Right cuff: if a full hang pinches, keep your feet on a box to take some bodyweight off.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Towel or doorway-bar hang.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Triceps pushdown</span><span class="ex-meta">2×12–15 · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Tricep-press machine, dip machine, or another cable station.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Elbows pinned, full lockout. Keep it moderate — they got hit Friday, so don't grind.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band pushdown or bench dip 3×15.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Reverse pec-deck / face pull</span><span class="ex-meta">3×15–20 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Cable face pull, reverse pec-deck, or a band rear-delt fly.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Rear delt and posture. Soft elbows, squeeze the shoulder blades, no momentum. Cuff-friendly.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — doubles as cuff/posture work.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band rear-delt fly 3×20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Calf raise</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Standing or seated calf machine, leg-press calf press, or single-leg DB calf raise.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Full stretch at the bottom, pause at the top. Alternate bent-knee and straight-leg across sets.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — shin/ankle durability.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Single-leg calf raise 3×15/side.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Tibialis raise</span><span class="ex-meta">2×15–25 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Tib-bar, toes-up against a wall, or banded dorsiflexion.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Back to the wall, pull the toes toward your shins, control the lower. Front-shin rehab. Stop short of any pinch at the front of the ankle.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Keep — shin rehab.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Toes-up wall raise 3×20.</span></div>
-    </div></details>
-
-  <details class="ex"><summary><span class="ex-name">Abs: hanging leg raise or cable crunch</span><span class="ex-meta">2–3 sets · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
-    <div class="ex-body">
-      <div class="fld"><span class="fld-k taken">If it's taken (Amped)</span><span class="fld-v">Captain's chair, crunch machine, or a weighted crunch on the mat.</span></div>
-      <div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Posterior pelvic tilt on the leg raise, flex the spine on the crunch, no swinging.</span></div>
-      <div class="fld"><span class="fld-k">Busy</span><span class="fld-v">Skip when short on time.</span></div>
-      <div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Lying leg raise + plank, 3 sets.</span></div>
-    </div></details>
-
-  <div class="section-label rehab-l">At home, after the walk</div>
-  <div class="list">
-    <div class="li"><span>Doorway pec stretch <span class="why">· chest / posture</span></span><span class="rx">2×30s</span></div>
-    <div class="li"><span>Thoracic extension: foam roller or cat-cow <span class="why">· upper back</span></span><span class="rx">2×10</span></div>
-    <div class="li"><span>Kneeling hip-flexor / couch stretch <span class="why">· anti-APT hips</span></span><span class="rx">2×30s/side</span></div>
-  </div>
-  <p class="cap">The 25-min walk home is your cool-down. Do these on the floor at home while still warm; a foam roller helps for the roller moves, so keep one there. This keeps gym time to the warm-up plus working sets. Skip if you're wiped.</p>
+  <div class="day-head"><div class="day-title">Day 5 — Arms, grip, calves</div><div class="day-focus">Saturday, optional</div></div>
+<div class="section-label warm-l">Warm-up</div>
+<div class="list">
+<div class="li has-fig"><span class="fig fig-sm" data-fig="pullapart"></span><span class="li-txt">Band pull-apart <span class="why">· upper back</span></span><span class="rx">2×20</span></div>
+<div class="li has-fig"><span class="fig fig-sm" data-fig="extrot"></span><span class="li-txt">Band external rotation <span class="why">· right cuff</span></span><span class="rx">2×15/side</span></div>
+<div class="li has-fig"><span class="fig-sm"></span><span class="li-txt">Ramp-up set into the first move <span class="why">· groove it</span></span><span class="rx">work up</span></div>
+</div>
+<div class="section-label">Main</div>
+<p class="note" style="margin:0 0 12px">Moderate and higher-rep, nothing to failure. First day to cut if recovery dips.</p>
+<details class="ex"><summary><span class="ex-name">Hammer Curl</span><span class="ex-meta">3×12–15 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="hammer"></div><a class="vid" href="https://www.youtube.com/results?search_query=hammer+curl+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Thumbs up, elbows pinned, no swing. Easy on the wrists and elbows.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band hammer curl 3×20.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Wrist Curl + Reverse Wrist Curl</span><span class="ex-meta">2×15 each · 3 s down</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="wristcurl"></div><a class="vid" href="https://www.youtube.com/results?search_query=wrist+curl+reverse+wrist+curl" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Forearm on the thigh, only the wrist moves. Palms down loads the tendons on the outside of the elbow, palms up the inside. Light.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band wrist curls 2×20 each.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Dead Hang</span><span class="ex-meta">3× max · goal 60 s</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="hang"></div><a class="vid" href="https://www.youtube.com/results?search_query=dead+hang+grip+strength" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">You lasted about 20 s and the fingers gave out first. About 60 s is typical.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Full grip, shoulders gently set. Add time before weight. Feet on a box if the right shoulder pinches.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Doorway-bar hang.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Farmer or Suitcase Carry</span><span class="ex-meta">3×30–40 m · heavy · alternate weeks</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="farmer"></div><a class="vid" href="https://www.youtube.com/results?search_query=farmer+carry+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Trains the fingers under heavy load, which is what gives out on pull-ups.</span></div><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Heavy DBs, stand tall, short steps, and set them down before the grip opens. Suitcase week: one DB in one hand, shoulders level, no leaning away from it, which works the obliques. Switch hands each length.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Suitcase or backpack carry.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Rear Delt: reverse pec-deck or single-arm face pull</span><span class="ex-meta">3×15–20 · RPE 8</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="rdfly"></div><a class="vid" href="https://www.youtube.com/results?search_query=reverse+pec+deck+rear+delt" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Soft elbows, squeeze the shoulder blades, no momentum.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band rear-delt fly 3×20.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Triceps Pushdown</span><span class="ex-meta">2×12–15 · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="pushdown"></div><a class="vid" href="https://www.youtube.com/results?search_query=rope+triceps+pushdown+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Elbows pinned, full lockout. Moderate, since they got hit Friday.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Band pushdown 3×15.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Calf Raise</span><span class="ex-meta">3×12–15 · RPE 9</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="calf"></div><a class="vid" href="https://www.youtube.com/results?search_query=calf+raise+full+range+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Alternate bent-knee and straight-leg across sets.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Single-leg calf raise 3×15/side.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Tibialis Raise</span><span class="ex-meta">2×15–25</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="tib"></div><a class="vid" href="https://www.youtube.com/results?search_query=tibialis+raise+wall" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Back to the wall, pull the toes up, control the lower. Stop short of any pinch at the front of the ankle.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Same, anywhere with a wall.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Abs: captain's chair or machine crunch</span><span class="ex-meta">2–3 sets · RPE 8</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="captain"></div><a class="vid" href="https://www.youtube.com/results?search_query=captain%27s+chair+knee+raise+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Cues</span><span class="fld-v">Same cues as Lower A and B.</span></div><div class="fld"><span class="fld-k">Travel</span><span class="fld-v">Dead bug 3×8/side.</span></div></div></details>
 </div>
 
-<!-- CARDIO -->
-<div class="day" id="cardio">
-  <div class="day-head"><div class="day-title">Cardio — not yet</div><div class="day-focus">green lights before you start</div></div>
-  <div class="note"><b>Right now:</b> skip structured cardio. The ~25-min walk each way to the gym is your Zone 2 and NEAT. Treadmills are there for incline walking when you want; the Stairmaster aggravates your lower back, so leave it.</div>
-
-  <div class="section-label">Add cardio only when these clear</div>
-  <div class="list">
-    <div class="grp">Shins</div>
-    <div class="li"><span>Pain-free walking and to the touch; no morning shin ache</span><span class="rx">~2 wks clean</span></div>
-    <div class="li"><span>Calf raises and a few single-leg hops, pain-free</span><span class="rx">both legs</span></div>
-    <div class="grp">Ankles</div>
-    <div class="li"><span>Single-leg balance steady (progress to eyes-closed)</span><span class="rx">30s+/side</span></div>
-    <div class="li"><span>Step-downs / single-leg work show no wobble or rolling</span><span class="rx">controlled</span></div>
-    <div class="grp">Heart</div>
-    <div class="li"><span>Already cleared, so reintroduce gradually with a HR monitor early</span><span class="rx">ramp slow</span></div>
-    <div class="li"><span>Stop for chest pain, palpitations, or dizziness; clear intensity jumps with cardiology</span><span class="rx">hard rule</span></div>
-    <div class="grp">Recovery</div>
-    <div class="li"><span>Lifts, sleep, appetite solid and bodyweight still trending up</span><span class="rx">bulk intact</span></div>
-  </div>
-  <div class="note">When those are green, ramp in order: <b>incline treadmill walking, then easy Zone 2, then intervals</b>, and add running only once the shins are fully symptom-free. BJJ goes in the Saturday slot once settled and shin-cleared (~October), easing into live rolling given the fresh heart clearance.</div>
+<!-- DAILY -->
+<div class="day" id="daily">
+  <div class="day-head"><div class="day-title">Daily — 10 minutes at home</div><div class="day-focus">any time, most days</div></div>
+<div class="section-label">Main</div>
+<p class="note" style="margin:0 0 12px">Each one comes from a test you ran in December. Do them on the floor at home after the walk back, or whenever you have 10 minutes.</p>
+<details class="ex"><summary><span class="ex-name">Chin Tuck Hold</span><span class="ex-meta">5×10 s · goal one 40 s hold</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="chintuck"></div><a class="vid" href="https://www.youtube.com/results?search_query=chin+tuck+deep+neck+flexor+exercise" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Forward head posture. Your neck hold lasted about 20–25 s; men typically reach 35–40 s.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">On your back, no pillow. Nod the chin as if making a double chin, then lift the head about an inch and hold. Standing chin tucks against a wall work too.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Pec Minor Stretch</span><span class="ex-meta">2×30 s/side</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="pecminor"></div><a class="vid" href="https://www.youtube.com/results?search_query=pec+minor+stretch+doorway" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">The front of your shoulder sat high off the bed, and the side photo shows the shoulders rolled forward. A tight pec minor tips the shoulder blade forward, which also feeds the winging and lets the front delts take over on incline.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">Forearm on a door frame with the elbow above shoulder height, then step through until you feel it under the collarbone. The regular 90° doorway stretch mostly hits the big pec.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Banded Ankle Mobilization</span><span class="ex-meta">2×10/side · right first</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="anklemob"></div><a class="vid" href="https://www.youtube.com/results?search_query=banded+ankle+dorsiflexion+mobilization+anterior+pinch" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Your toes reach only about 2–3 inches from the wall on the knee-to-wall test, with a pinch at the front of the ankle, worse on the right. About 4 inches is normal.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">Band low around the front of the ankle, anchored behind you, pulling the shin back. Drive the knee toward the wall over the second toe and stop before the pinch. Re-measure weekly, and tell Sword about the pinch.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Single-Leg Box Stand-Up</span><span class="ex-meta">2×8/side · slow</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="slstand"></div><a class="vid" href="https://www.youtube.com/results?search_query=single+leg+sit+to+stand+box" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Your right knee caved on the single-leg stand-up, which loads the knee tendons unevenly.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">Sit on a bench, one foot on the floor, the other held off it. Stand up slowly and keep the knee over the second toe. Use a hand on a wall for balance. It should be pain-free; raise the bench if not.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Short Foot</span><span class="ex-meta">2×10 holds of 5 s/side</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="shortfoot"></div><a class="vid" href="https://www.youtube.com/results?search_query=short+foot+exercise+arch" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Your right arch rolls inward, and the Dec jog hurt the inner arch and the hollow below the outer ankle bone. This trains the small muscles that hold the arch up.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">Seated, foot flat. Pull the ball of the foot toward the heel so the arch rises, without curling the toes, and hold 5 s. Move to standing on one leg once it is easy.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Dead Bug</span><span class="ex-meta">3×8/side</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="deadbug"></div><a class="vid" href="https://www.youtube.com/results?search_query=dead+bug+exercise+form" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Your wall test showed a mild pelvic tilt, and the hip flexors did not test tight, so the abs need to hold the pelvis.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">Low back pressed flat into the floor. Reach one arm overhead while the opposite leg straightens, breathe out, return.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Serratus Wall Slide</span><span class="ex-meta">2×10</span><span class="badge keep">keep</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="wallslide"></div><a class="vid" href="https://www.youtube.com/results?search_query=serratus+wall+slide+foam+roller" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Serratus holds the shoulder blade flat on the ribs.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">Forearms on a foam roller against the wall, push gently into it, slide up into a Y, and reach a little higher at the top.</span></div></div></details>
+<details class="ex"><summary><span class="ex-name">Couch Stretch</span><span class="ex-meta">1×45 s/side · once a week</span><span class="badge skip">skip if busy</span><span class="chev">▸</span></summary>
+    <div class="ex-body"><div class="fig" data-fig="couch"></div><a class="vid" href="https://www.youtube.com/results?search_query=couch+stretch+hip+flexor" target="_blank" rel="noopener">▶ watch a demo</a><div class="fld"><span class="fld-k">Why</span><span class="fld-v">Your hip flexors did not test tight, so once a week keeps them that way.</span></div><div class="fld"><span class="fld-k">How</span><span class="fld-v">Rear shin up the couch, front foot forward, squeeze the rear glute and keep the ribs down.</span></div></div></details>
 </div>
 
 <!-- READY -->
 <div class="day" id="ready">
-  <div class="day-head"><div class="day-title">Ready? — how you'll know</div><div class="day-focus">progress by signs, not dates</div></div>
-  <div class="note">There is no calendar date. Progress each area when its self-tests go clean, and reassess every 2–3 weeks. Knees, ankles, and cuff move independently, so your legs may clear before your shoulder or the reverse. PT called it ~99% biomechanics, so consistent rehab plus these checks are what actually move you forward.</div>
-
-  <div class="section-label">Knees → pendulum, leg press, then heavier squats</div>
-  <div class="list">
-    <div class="li"><span>Leg-extension holds at 3/10 pain or less, no worse the next morning <span class="why">· tendon tolerance</span></span><span class="rx">2 wks</span></div>
-    <div class="li"><span>Stairs and standing up from a chair pain-free <span class="why">· daily load</span></span><span class="rx">clean</span></div>
-    <div class="li"><span>Slow leg extensions 3×8–10, 3 s up and down, pain-free <span class="why">· slow reps</span></span><span class="rx">2 wks</span></div>
-    <div class="li"><span>Then pendulum squat light, feet high, shins near vertical, to ~90° <span class="why">· first compound</span></span><span class="rx">weeks</span></div>
-    <div class="li"><span>Then leg press feet high, then add weight to the box squat 5–10 lb at a time, wide grip <span class="why">· not straight to heavy</span></span><span class="rx">weeks</span></div>
-  </div>
-
-  <div class="section-label">Ankles → back to barbell squats / deadlifts</div>
-  <div class="list">
-    <div class="li"><span>Single-leg balance rock-solid, then eyes-closed <span class="why">· proprioception</span></span><span class="rx">45s → 20–30s</span></div>
-    <div class="li"><span>Step-down / single-leg squat, no roll or knee cave <span class="why">· control</span></span><span class="rx">clean</span></div>
-    <div class="li"><span>Pain-free full weight-bearing, including loaded machine legs <span class="why">· no pain</span></span><span class="rx">no pain</span></div>
-    <div class="li"><span>Single-leg calf raises, symmetrical left vs right <span class="why">· strength</span></span><span class="rx">20+ reps</span></div>
-    <div class="li"><span>Then ramp back: goblet/box squat light, then barbell, add load over weeks <span class="why">· not straight to heavy</span></span><span class="rx">weeks</span></div>
-  </div>
-
-  <div class="section-label">Right cuff → heavier upper (past ~65%)</div>
-  <div class="list">
-    <div class="li"><span>Empty-can / full-can and overhead reach, pain-free full range <span class="why">· range</span></span><span class="rx">no pain</span></div>
-    <div class="li"><span>No night pain, no ache with daily overhead tasks <span class="why">· irritation</span></span><span class="rx">clean</span></div>
-    <div class="li"><span>Band external rotation strong and even right vs left <span class="why">· cuff strength</span></span><span class="rx">symmetrical</span></div>
-    <div class="li"><span>~2 weeks of ~65% higher-rep pressing with no next-day ache <span class="why">· tolerance</span></span><span class="rx">2 wks clean</span></div>
-    <div class="li"><span>Then nudge load ~5% at a time back toward RPE 7–8 top sets <span class="why">· watch symptoms</span></span><span class="rx">gradual</span></div>
-  </div>
-  <div class="note">If a test is pain-free and strong, progress that lift. If not, hold it another couple of weeks and keep the rehab daily. One PT check-in can confirm the go-ahead if you are unsure. Swelling, catching, locking, giving way, or night pain in a knee or ankle means get it checked instead of waiting.</div>
+  <div class="day-head"><div class="day-title">Ready? — when to progress</div><div class="day-focus">by signs, not dates</div></div>
+  <div class="note">Progress each area when its checks pass, and recheck every 2–3 weeks. Knees, ankles, cuff, and back move independently. Get it looked at for swelling, catching, locking, a knee giving way, or pain at night.</div>
+<div class="section-label">Knees</div>
+<div class="list">
+<div class="li"><span>Short heavy holds at 3/10 pain or less, no worse the next morning <span class="why">· tendon tolerance</span></span><span class="rx">2 wks</span></div>
+<div class="li"><span>Stairs and standing up from a chair pain-free <span class="why">· daily load</span></span><span class="rx">clean</span></div>
+<div class="li"><span>Single-leg box stand-up, right knee stays over the toes <span class="why">· control</span></span><span class="rx">clean</span></div>
+<div class="li"><span>Then slow leg-extension reps, then pendulum squat light, feet high, to ~90° <span class="why">· first compound</span></span><span class="rx">weeks</span></div>
+<div class="li"><span>Then leg press feet high, then add weight to the box squat 5–10 lb at a time <span class="why">· build back</span></span><span class="rx">weeks</span></div>
+<div class="li"><span>Then Zercher box squat, then heavier squats <span class="why">· front-loaded</span></span><span class="rx">weeks</span></div>
+</div>
+<div class="section-label">Ankles</div>
+<div class="list">
+<div class="li"><span>Knee-to-wall: toes ~4 in from the wall, no pinch, both sides <span class="why">· mobility</span></span><span class="rx">4 in</span></div>
+<div class="li"><span>Single-leg balance steady, then eyes closed <span class="why">· proprioception</span></span><span class="rx">30 s+</span></div>
+<div class="li"><span>Single-leg calf raises even left vs right <span class="why">· strength</span></span><span class="rx">20+ reps</span></div>
+<div class="li"><span>Then hack squat, leg press, and heavier squats <span class="why">· build back</span></span><span class="rx">weeks</span></div>
+</div>
+<div class="section-label">Right cuff and wrist</div>
+<div class="list">
+<div class="li"><span>Arm raised with thumb down, then thumb up: pain-free, full range <span class="why">· cuff</span></span><span class="rx">no pain</span></div>
+<div class="li"><span>Band external rotation even right vs left <span class="why">· strength</span></span><span class="rx">even</span></div>
+<div class="li"><span>Lean onto flat palms: right wrist pain-free <span class="why">· wrist</span></span><span class="rx">no pain</span></div>
+<div class="li"><span>Then barbell bench and heavier pressing past ~65% <span class="why">· build back</span></span><span class="rx">weeks</span></div>
+</div>
+<div class="section-label">Running (walking is fine now)</div>
+<div class="list">
+<div class="li"><span>Ankle and knee checks above pass <span class="why">· gate</span></span><span class="rx">clean</span></div>
+<div class="li"><span>45-min walk with nothing in the ankle or knees the next morning <span class="why">· daily load</span></span><span class="rx">clean</span></div>
+<div class="li"><span>10 single-leg hops each side, pain-free <span class="why">· impact</span></span><span class="rx">clean</span></div>
+<div class="li"><span>Then walk-jog: 1 min jog, 2 min walk, 20 min, every other day <span class="why">· build back</span></span><span class="rx">weeks</span></div>
+</div>
+<div class="section-label">Lower back</div>
+<div class="list">
+<div class="li"><span>Bending to tie shoes and the RDL warm-up set pain-free <span class="why">· left side</span></span><span class="rx">no pain</span></div>
+<div class="li"><span>Then RDL light, then the rack pull <span class="why">· build back</span></span><span class="rx">weeks</span></div>
+</div>
+<div class="section-label">Posture (recheck every 4 weeks)</div>
+<div class="list">
+<div class="li"><span>Neck hold (chin tuck, head 1 inch up) <span class="why">· forward head</span></span><span class="rx">40 s</span></div>
+<div class="li"><span>Pec minor: back of the shoulder on the floor, no pillow <span class="why">· rounded shoulders</span></span><span class="rx">< 1 in</span></div>
+<div class="li"><span>Wall test: flat hand behind the lower back, no extra room <span class="why">· pelvic tilt</span></span><span class="rx">flat hand</span></div>
+<div class="li"><span>Dead hang <span class="why">· grip</span></span><span class="rx">60 s</span></div>
+</div>
 </div>
 
-<div class="foot">Extracted from fall_bulk_plan.md + physical_therapy.md · updated Dec 7, 2026 for knees, ankle, and shoulders · training only · tap exercises to expand.</div>
+<div class="foot">Built from the Sept 4 PT evaluation, the Nov 6 scan, and the Dec 7 self-tests · updated Dec 7, 2026 · tap any exercise for a diagram, cues, and a demo.</div>
 
+<script>
+/* Animated stick-figure diagrams. Each element with data-fig="key" gets an SVG.
+   Side view faces right. Angles are degrees: 0 = right, 90 = up, -90 = down. */
+(function () {
+  var L = { T: 38, N: 5, R: 7, UA: 20, FA: 18, TH: 26, SH: 25, FT: 8, HD: 6 };
+  function rad(a) { return a * Math.PI / 180; }
+  function dir(a) { return [Math.cos(rad(a)), -Math.sin(rad(a))]; }
+  function add(p, v, s) { return [p[0] + v[0] * s, p[1] + v[1] * s]; }
+  function ang(p, q) { return Math.atan2(-(q[1] - p[1]), q[0] - p[0]) * 180 / Math.PI; }
+  function dist(p, q) { return Math.hypot(q[0] - p[0], q[1] - p[1]); }
+  function ik(r, p, a, b, s) {
+    var d = Math.max(Math.abs(a - b) + 0.01, Math.min(dist(r, p), a + b - 0.01));
+    var th = ang(r, p);
+    var al = Math.acos((a * a + d * d - b * b) / (2 * a * d)) * 180 / Math.PI;
+    var j = add(r, dir(th + s * al), a);
+    var e = add(r, dir(th), d);
+    return [j, e];
+  }
+  function ease(x) { return 0.5 - 0.5 * Math.cos(Math.PI * x); }
+  function lerp(a, b, k) {
+    if (typeof a === 'number') return a + (b - a) * k;
+    if (Array.isArray(a)) return a.map(function (v, i) { return lerp(v, b[i], k); });
+    if (a && typeof a === 'object') {
+      var o = {}; for (var key in a) o[key] = (key in b) ? lerp(a[key], b[key], k) : a[key];
+      return o;
+    }
+    return a;
+  }
+
+  function side(p) {
+    var P = {};
+    P.hip = [p.x, p.y];
+    P.shoulder = add(P.hip, dir(p.t), L.T);
+    var h = p.h === undefined ? p.t : p.h;
+    P.neck = add(P.shoulder, dir(h), L.N);
+    P.head = add(P.shoulder, dir(h), L.N + L.R);
+    P.chest = add(P.hip, dir(p.t), L.T * 0.75);
+    function arm(n, ua, fa, tgt, eb, fu, ff) {
+      if (tgt) {
+        var t = Array.isArray(tgt[0]) ? tgt[0] : tgt;
+        var s = ik(P.shoulder, t, L.UA, L.FA, eb === undefined ? -1 : eb);
+        P['elbow' + n] = s[0]; P['hand' + n] = s[1];
+      } else {
+        P['elbow' + n] = add(P.shoulder, dir(ua), L.UA * (fu === undefined ? 1 : fu));
+        P['hand' + n] = add(P['elbow' + n], dir(fa), L.FA * (ff === undefined ? 1 : ff));
+      }
+    }
+    function leg(n, th, sh, ft, tgt, kb) {
+      if (tgt) {
+        var s = ik(P.hip, tgt, L.TH, L.SH, kb === undefined ? 1 : kb);
+        P['knee' + n] = s[0]; P['ankle' + n] = s[1];
+      } else {
+        P['knee' + n] = add(P.hip, dir(th), L.TH);
+        P['ankle' + n] = add(P['knee' + n], dir(sh), L.SH);
+      }
+      P['toe' + n] = add(P['ankle' + n], dir(ft === undefined ? 0 : ft), L.FT);
+    }
+    arm('', p.ua, p.fa, p.hand, p.eb, p.fu, p.ff);
+    arm('2', p.ua2 === undefined ? p.ua : p.ua2, p.fa2 === undefined ? p.fa : p.fa2,
+      p.hand2 !== undefined ? p.hand2 : (p.ua2 === undefined ? p.hand : undefined), p.eb2 === undefined ? p.eb : p.eb2,
+      p.fu2 === undefined ? p.fu : p.fu2, p.ff2 === undefined ? p.ff : p.ff2);
+    leg('', p.th, p.sh, p.ft, p.ankle, p.kb);
+    leg('2', p.th2 === undefined ? p.th : p.th2, p.sh2 === undefined ? p.sh : p.sh2,
+      p.ft2 === undefined ? p.ft : p.ft2, p.ankle2 !== undefined ? p.ankle2 : (p.th2 === undefined ? p.ankle : undefined),
+      p.kb2 === undefined ? p.kb : p.kb2);
+    if (p.hd !== undefined) P.handEnd = add(P.hand, dir(p.hd), L.HD);
+    P.far = [[P.shoulder, P.elbow2, P.hand2], [P.hip, P.knee2, P.ankle2, P.toe2]];
+    P.near = [[P.hip, P.knee, P.ankle, P.toe], [P.hip, P.shoulder, P.neck], [P.shoulder, P.elbow, P.hand]];
+    if (P.handEnd) P.near.push([P.hand, P.handEnd]);
+    return P;
+  }
+
+  function front(p) {
+    var P = {}, g = function (k, d) { return p[k] === undefined ? d : p[k]; };
+    var lp = {};
+    lp.hipC = [0, 0]; lp.shC = [0, -L.T]; lp.head = [0, -L.T - 12];
+    lp.shR = [11, -L.T]; lp.shL = [-11, -L.T]; lp.hipR = [6, 0]; lp.hipL = [-6, 0];
+    [['R', 1], ['L', -1]].forEach(function (sd) {
+      var n = sd[0], s = sd[1];
+      var a = g('a' + n, g('a', 4)), b = g('b' + n, g('b', a)), fu = g('fu' + n, g('fu', 1)), ff = g('ff' + n, g('ff', 1));
+      var sh = lp['sh' + n];
+      var el = [sh[0] + s * Math.sin(rad(a)) * L.UA * fu, sh[1] + Math.cos(rad(a)) * L.UA * fu];
+      var hd = [el[0] + s * Math.sin(rad(b)) * L.FA * ff, el[1] + Math.cos(rad(b)) * L.FA * ff];
+      lp['elbow' + n] = el; lp['hand' + n] = hd;
+      var l = g('l' + n, g('l', 4)), k = g('k' + n, g('k', l)), tf = g('thf', 1);
+      var hp = lp['hip' + n];
+      var kn = [hp[0] + s * Math.sin(rad(l)) * L.TH * tf, hp[1] + Math.cos(rad(l)) * L.TH * tf];
+      var an = [kn[0] + s * Math.sin(rad(k)) * L.SH, kn[1] + Math.cos(rad(k)) * L.SH];
+      lp['knee' + n] = kn; lp['ankle' + n] = an; lp['toe' + n] = [an[0] + s * 5, an[1]];
+    });
+    var c = [0, Math.max(lp.ankleR[1], lp.ankleL[1])], phi = rad(g('lean', 0));
+    for (var key in lp) {
+      var dx = lp[key][0] - c[0], dy = lp[key][1] - c[1];
+      P[key] = [p.fx + c[0] + dx * Math.cos(phi) - dy * Math.sin(phi), p.fy + c[1] + dx * Math.sin(phi) + dy * Math.cos(phi)];
+    }
+    P.far = [];
+    P.near = [[P.shL, P.shR], [P.hipL, P.hipR], [P.hipC, P.shC], [P.shC, P.head],
+      [P.shR, P.elbowR, P.handR], [P.shL, P.elbowL, P.handL],
+      [P.hipR, P.kneeR, P.ankleR, P.toeR], [P.hipL, P.kneeL, P.ankleL, P.toeL]];
+    return P;
+  }
+
+  function pt(P, x) { return typeof x === 'string' ? P[x] : x; }
+  function poly(ps, cls) {
+    return '<polyline class="' + cls + '" points="' + ps.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ') + '"/>';
+  }
+  function draw(def, pose) {
+    var P = def.v === 'front' ? front(pose) : side(pose);
+    var s = '';
+    (def.props || []).forEach(function (pr) {
+      var k = pr[0];
+      if (k === 'floor') s += '<line class="fp" x1="0" x2="200" y1="' + pr[1] + '" y2="' + pr[1] + '"/>';
+      else if (k === 'line') s += '<line class="fp" x1="' + pr[1] + '" y1="' + pr[2] + '" x2="' + pr[3] + '" y2="' + pr[4] + '"/>';
+      else if (k === 'rect') s += '<rect class="fp" x="' + pr[1] + '" y="' + pr[2] + '" width="' + pr[3] + '" height="' + pr[4] + '" rx="2"/>';
+      else if (k === 'circ') s += '<circle class="fp" cx="' + pr[1] + '" cy="' + pr[2] + '" r="' + pr[3] + '"/>';
+    });
+    P.far.forEach(function (ch) { s += poly(ch, 'ff'); });
+    (def.props || []).forEach(function (pr) {
+      var k = pr[0];
+      if (k === 'cable') { var h = pt(P, pr[3] || 'hand'); s += '<line class="fc" x1="' + pr[1] + '" y1="' + pr[2] + '" x2="' + h[0].toFixed(1) + '" y2="' + h[1].toFixed(1) + '"/>'; }
+      else if (k === 'link') { var a = pt(P, pr[1]), b = pt(P, pr[2]); s += '<line class="fc" x1="' + a[0].toFixed(1) + '" y1="' + a[1].toFixed(1) + '" x2="' + b[0].toFixed(1) + '" y2="' + b[1].toFixed(1) + '"/>'; }
+    });
+    P.near.forEach(function (ch) { s += poly(ch, 'fn'); });
+    s += '<circle class="fh" cx="' + P.head[0].toFixed(1) + '" cy="' + P.head[1].toFixed(1) + '" r="' + L.R + '"/>';
+    (def.props || []).forEach(function (pr) {
+      var k = pr[0], q;
+      if (k === 'bar') { q = pt(P, pr[1] || 'hand'); var o = pr[3] || [0, 0]; s += '<circle class="fe" cx="' + (q[0] + o[0]).toFixed(1) + '" cy="' + (q[1] + o[1]).toFixed(1) + '" r="' + (pr[2] || 4) + '"/>'; }
+      else if (k === 'db') { q = pt(P, pr[1] || 'hand'); s += '<rect class="fe" x="' + (q[0] - 4).toFixed(1) + '" y="' + (q[1] - 2.5).toFixed(1) + '" width="8" height="5" rx="1.5"/>'; }
+      else if (k === 'pad') { q = pt(P, pr[1]); var o2 = pr[3] || [0, 0]; s += '<circle class="fpad" cx="' + (q[0] + o2[0]).toFixed(1) + '" cy="' + (q[1] + o2[1]).toFixed(1) + '" r="' + (pr[2] || 3.5) + '"/>'; }
+    });
+    return s;
+  }
+
+  var S = { x: 100, y: 74, t: 90, ua: -90, fa: -90, th: -90, sh: -90, ft: 0 };
+  function st(o) { var r = {}; for (var k in S) r[k] = S[k]; for (var j in o) r[j] = o[j]; return r; }
+  var FL = ['floor', 125];
+
+  var F = {
+    bike: { props: [FL, ['line', 86, 72, 102, 72], ['line', 95, 72, 100, 108], ['line', 100, 108, 132, 60], ['line', 128, 58, 138, 58], ['circ', 100, 108, 9]], dur: 1.6, loop: true,
+      fn: function (k) { var a = k * 360; return { x: 95, y: 70, t: 62, hand: [134, 58], eb: 1, ankle: add([100, 108], dir(-a), 9), ankle2: add([100, 108], dir(-a + 180), 9), ft: -10, ft2: -10 }; }, cap: 'seat high: knee stays slightly bent at the bottom' },
+    ankle4: { props: [FL, ['link', 'toe', [160, 112]]], dur: 2.4,
+      frames: [{ x: 62, y: 117, t: 82, ua: -110, fa: -100, th: 0, sh: 0, ft: 100 }, { x: 62, y: 117, t: 82, ua: -110, fa: -100, th: 0, sh: 0, ft: 40 }], cap: 'band around the foot: up, down, in, out' },
+    monster: { v: 'front', props: [FL, ['link', 'kneeR', 'kneeL']], dur: 1.4,
+      frames: [{ fx: 100, fy: 76, a: 20, b: 40, lR: 8, lL: 8, kR: 4, kL: 4 }, { fx: 104, fy: 76, a: 20, b: 40, lR: 20, lL: 8, kR: 14, kL: 4 }], cap: 'band at the knees, push them out, small steps' },
+    pullapart: { v: 'front', props: [FL, ['link', 'handR', 'handL']], dur: 2,
+      frames: [{ fx: 100, fy: 74, a: 90, b: 90, fu: 0.25, ff: 0.25 }, { fx: 100, fy: 74, a: 90, b: 90, fu: 1, ff: 1 }], cap: 'straight arms, squeeze the shoulder blades' },
+    extrot: { v: 'front', props: [FL, ['link', 'handR', [170, 50]]], dur: 2,
+      frames: [{ fx: 100, fy: 74, a: 4, bR: 90, bL: 90, ffR: 0.2, ffL: 0.2 }, { fx: 100, fy: 74, a: 4, bR: 90, bL: 90, ffR: 1, ffL: 0.2 }], cap: 'elbow pinned to your side, rotate the hand out' },
+    pushplus: { props: [FL, ['line', 147, 0, 147, 125]], dur: 2,
+      frames: [{ x: 100, y: 75.7, t: 75, th: -105, sh: -105, hand: [146, 42], eb: 1, ft: 0 }, { x: 97, y: 75.7, t: 73, th: -104, sh: -104, hand: [146, 42], eb: 1, ft: 0 }], cap: 'arms straight: push the wall away so the shoulder blades spread' },
+    pecminor: { props: [FL, ['line', 87, -20, 87, 125]], dur: 3,
+      frames: [st({ t: 84, ua: 115, fa: 112, th: -80, sh: -92, th2: -105, sh2: -100 }), st({ x: 103, t: 80, ua: 117, fa: 114, th: -78, sh: -92, th2: -107, sh2: -100 })], cap: 'forearm on the door frame, arm high, step through' },
+    ubstretch: { props: [FL, ['line', 78, 97, 108, 97]], dur: 3,
+      frames: [{ x: 95, y: 95, t: 45, h: 25, hand: [120, 96], eb: -1, th: 0, sh: -90, ft: 0 }, { x: 95, y: 95, t: 38, h: 18, hand: [121, 97], eb: -1, th: 0, sh: -90, ft: 0 }], cap: 'arm across the opposite thigh, palm up, lean forward' },
+    chintuck: { props: [['floor', 121]], dur: 3,
+      frames: [{ x: 110, y: 118, t: 180, h: 180, ua: 0, fa: 0, th: 55, sh: -70, ft: 0 }, { x: 110, y: 118, t: 180, h: 162, ua: 0, fa: 0, th: 55, sh: -70, ft: 0 }], cap: 'no pillow: nod the chin, then lift the head 1 inch and hold' },
+    anklemob: { props: [FL, ['line', 152, 0, 152, 125], ['link', [126, 120], [96, 120]]], dur: 2.4,
+      frames: [{ x: 98, y: 97, t: 90, hand: [150, 58], eb: 1, ankle: [128, 124], ft: 0, th2: -98, sh2: 180, ft2: 180 }, { x: 112, y: 97, t: 86, hand: [151, 58], eb: 1, ankle: [128, 124], ft: 0, th2: -125, sh2: 180, ft2: 180 }], cap: 'band pulls the shin back; knee drives toward the wall, stop before the pinch' },
+    slstand: { props: [FL, ['rect', 66, 98, 26, 27]], dur: 3,
+      frames: [{ x: 88, y: 96, t: 72, ua: 0, fa: 0, ankle: [112, 125], ft: 0, th2: 8, sh2: 2, ft2: 70 }, { x: 108, y: 74, t: 90, ua: 0, fa: 0, ankle: [112, 125], ft: 0, th2: -55, sh2: -70, ft2: 20 }], cap: 'one leg, slow, knee stays over the second toe' },
+    deadbug: { props: [['floor', 121]], dur: 3,
+      frames: [{ x: 110, y: 118, t: 180, ua: 90, fa: 90, ua2: 90, fa2: 90, th: 90, sh: 0, th2: 90, sh2: 0, ft: 90, ft2: 90 }, { x: 110, y: 118, t: 180, ua: 172, fa: 172, ua2: 90, fa2: 90, th: 90, sh: 0, th2: 12, sh2: 10, ft: 90, ft2: 60 }], cap: 'low back stays flat on the floor the whole time' },
+    wallslide: { props: [FL, ['line', 124, -20, 124, 125]], dur: 3,
+      frames: [st({ hand: [121, 28], eb: -1 }), st({ hand: [122, -4], eb: -1 })], cap: 'forearms on a foam roller against the wall, slide up, reach at the top' },
+    couch: { props: [FL, ['rect', 48, 92, 36, 33]], dur: 3,
+      frames: [{ x: 100, y: 102, t: 90, ua: -80, fa: -60, ankle: [132, 125], ft: 0, th2: -120, sh2: 82, ft2: 170 }, { x: 103, y: 102, t: 92, ua: -80, fa: -60, ankle: [132, 125], ft: 0, th2: -125, sh2: 82, ft2: 170 }], cap: 'rear shin up the couch, squeeze that glute' },
+
+    boxsquat: { props: [FL, ['rect', 68, 100, 24, 25], ['bar', 'shoulder', 4, [-3, -2]]], dur: 3,
+      frames: [{ x: 100, y: 74, t: 90, hand: [96, 34], eb: -1, ankle: [103, 125], ft: 0 }, { x: 88, y: 98, t: 58, hand: [102, 64], eb: -1, ankle: [103, 125], ft: 0 }], cap: 'sit back onto the box, 3 s down, shins stay steep' },
+    legext: { props: [['line', 78, 98, 112, 98], ['line', 82, 98, 76, 52], ['pad', 'ankle', 3.5, [2, 0]]], dur: 2, hold: true,
+      frames: [{ x: 95, y: 95, t: 100, ua: -95, fa: -50, th: 0, sh: -60, ft: 30 }, { x: 95, y: 95, t: 100, ua: -95, fa: -50, th: 0, sh: -58, ft: 32 }], cap: 'pad a third of the way up, then hold still' },
+    hipthrust: { props: [FL, ['rect', 48, 95, 30, 30], ['pad', 'hip', 4.5, [0, -5]]], dur: 2.6,
+      frames: [{ x: 100, y: 112, t: 138, ua: -150, fa: -100, ankle: [134, 125], ft: 0 }, { x: 114, y: 91, t: 180, ua: -150, fa: -100, ankle: [134, 125], ft: 0 }], cap: 'chin tucked, ribs down, shins vertical at the top' },
+    rdl: { props: [FL, ['bar', 'hand', 4]], dur: 3,
+      frames: [{ x: 100, y: 74, t: 90, ua: -88, fa: -88, ankle: [102, 125], ft: 0 }, { x: 78, y: 80, t: 38, ua: -90, fa: -90, ankle: [102, 125], ft: 0 }], cap: 'hips back, bar drags the thighs, stop at the hamstring stretch' },
+    ksrdl: { props: [FL, ['db', 'hand']], dur: 3,
+      frames: [{ x: 100, y: 74, t: 90, ua: -88, fa: -88, ankle: [102, 125], ankle2: [88, 121], kb2: 1, ft: 0, ft2: -55 }, { x: 80, y: 80, t: 34, ua: -90, fa: -90, ankle: [102, 125], ankle2: [76, 119], kb2: 1, ft: 0, ft2: -55 }], cap: 'back toe on the floor for balance; hips back, stop at the stretch' },
+    shortfoot: { props: [['floor', 121], ['line', 70, 97, 104, 97]], dur: 2.4,
+      frames: [{ x: 92, y: 95, t: 88, ua: -80, fa: -60, th: 0, sh: -88, ft: 0 }, { x: 92, y: 95, t: 88, ua: -80, fa: -60, th: 0, sh: -86, ft: -6 }], cap: 'ball of the foot pulls toward the heel; toes stay long' },
+    legcurl: { props: [['line', 76, 98, 112, 98], ['line', 80, 98, 74, 52], ['pad', 'ankle', 3.5, [-2, 3]]], dur: 2.6,
+      frames: [{ x: 95, y: 95, t: 98, ua: -95, fa: -50, th: 0, sh: -15, ft: 35 }, { x: 95, y: 95, t: 98, ua: -95, fa: -50, th: 0, sh: -100, ft: -50 }], cap: 'toes relaxed and pointed slightly, never pulled up' },
+    captain: { props: [['line', 88, 28, 88, 88], ['line', 92, 64, 118, 64]], dur: 2.6,
+      frames: [{ x: 95, y: 80, t: 90, ua: -90, fa: 0, th: -90, sh: -90, ft: -30 }, { x: 95, y: 80, t: 96, ua: -90, fa: 0, th: 62, sh: -45, ft: -10 }], cap: 'knees up, then curl the hips up off the pad' },
+    calf: { props: [['rect', 104, 121, 36, 9], ['floor', 130]], dur: 2,
+      fn: function (k) { var f = lerp(18, -42, k); var toe = [110, 121]; var an = add(toe, dir(f), -8); return { x: an[0], y: an[1] - 51, t: 90, ua: -90, fa: -90, th: -90, sh: -90, ft: f }; }, cap: 'full stretch at the bottom, pause at the top' },
+
+    incline: { props: [FL, ['line', 100, 103, 126, 103], ['line', 112, 104, 66, 83], ['line', 112, 104, 112, 125], ['db', 'hand']], dur: 2.6,
+      frames: [{ x: 112, y: 100, t: 155, h: 152, hand: [86, 74], eb: -1, ankle: [138, 125], ft: 0 }, { x: 112, y: 100, t: 155, h: 152, hand: [92, 52], eb: -1, ankle: [138, 125], ft: 0 }], cap: 'low incline, blades pinned, stop just short of lockout' },
+    dbpress: { props: [FL, ['rect', 52, 99, 72, 5], ['line', 60, 104, 60, 125], ['line', 116, 104, 116, 125], ['db', 'hand']], dur: 2.6,
+      frames: [{ x: 114, y: 96, t: 180, hand: [80, 86], eb: -1, ankle: [138, 125], ft: 0 }, { x: 114, y: 96, t: 180, hand: [77, 59], eb: -1, ankle: [138, 125], ft: 0 }], cap: 'palms face each other, wrists straight' },
+    mrow: { props: [FL, ['line', 86, 92, 112, 92], ['line', 127, 48, 127, 86], ['bar', 'hand', 3]], dur: 2.6,
+      frames: [{ x: 100, y: 90, t: 88, hand: [138, 56], eb: -1, ankle: [130, 125], ft: 0 }, { x: 100, y: 90, t: 92, hand: [112, 60], eb: -1, ankle: [130, 125], ft: 0 }], cap: 'chest on the pad, drive the elbows back, pause' },
+    sapd: { props: [FL, ['cable', 172, -14, 'hand'], ['bar', 'hand', 3]], dur: 2.6,
+      frames: [{ x: 95, y: 74, t: 74, ua: 32, fa: 30, ankle: [98, 125], ft: 0 }, { x: 95, y: 74, t: 74, ua: -78, fa: -80, ankle: [98, 125], ft: 0 }], cap: 'soft elbows that never bend more; sweep to the thighs' },
+    clat: { v: 'front', props: [FL, ['line', 46, -20, 46, 125], ['cable', 50, 118, 'handR']], dur: 2.4,
+      frames: [{ fx: 100, fy: 74, lean: 9, aR: 12, bR: 16, aL: 62, bL: 70 }, { fx: 100, fy: 74, lean: 9, aR: 84, bR: 92, aL: 62, bL: 70 }], cap: 'hold the post, lean away, raise to shoulder height' },
+    facepull: { props: [FL, ['cable', 176, 26, 'hand'], ['bar', 'hand', 2.5]], dur: 2.4,
+      frames: [st({ ua: 14, fa: 14, ua2: -90, fa2: -60, th2: -98, sh2: -98 }), st({ ua: 170, fu: 0.35, fa: 85, ff: 0.8, ua2: -90, fa2: -60, th2: -98, sh2: -98 })], cap: 'pull toward the same-side ear, thumb back' },
+    ohext: { props: [FL, ['cable', 40, 112, 'hand'], ['bar', 'hand', 2.5]], dur: 2.8,
+      frames: [{ x: 100, y: 75, t: 72, h: 68, ua: 60, fa: 150, th: -80, sh: -88, th2: -108, sh2: -104, ft: 0 }, { x: 100, y: 75, t: 72, h: 68, ua: 60, fa: 68, th: -80, sh: -88, th2: -108, sh2: -104, ft: 0 }], cap: 'upper arm 30° forward of vertical; elbow bends to 90°, extend to just short of lockout' },
+
+    rackpull: { props: [FL, ['line', 104, 99, 124, 99], ['bar', 'hand', 4]], dur: 3,
+      frames: [{ x: 84, y: 79, t: 44, ua: -90, fa: -90, ankle: [102, 125], ft: 0 }, { x: 100, y: 74, t: 90, ua: -88, fa: -88, ankle: [102, 125], ft: 0 }], cap: 'bar starts just above the knee; squeeze the glutes to finish' },
+    lycurl: { props: [['rect', 44, 99, 82, 5], ['line', 52, 104, 52, 125], ['line', 118, 104, 118, 125], ['floor', 125], ['pad', 'ankle', 3.5, [0, -4]]], dur: 2.6,
+      frames: [{ x: 94, y: 95, t: 180, h: 186, ua: -90, fa: -90, th: 0, sh: 0, ft: -40 }, { x: 94, y: 95, t: 180, h: 186, ua: -90, fa: -90, th: 0, sh: 95, ft: 55 }], cap: 'hips down on the pad, toes relaxed' },
+    sapulldown: { props: [FL, ['cable', 102, -18, 'hand'], ['line', 84, 92, 112, 92], ['line', 112, 80, 124, 80], ['bar', 'hand', 2.5]], dur: 2.6,
+      frames: [{ x: 100, y: 90, t: 92, ua: 90, fa: 90, ua2: -90, fa2: -40, th: -2, sh: -90, ft: 0 }, { x: 100, y: 90, t: 100, ua: -100, fa: 80, ua2: -90, fa2: -40, th: -2, sh: -90, ft: 0 }], cap: 'full stretch up top; elbow down and back to the hip' },
+    abduct: { v: 'front', props: [['rect', 80, 92, 40, 6], ['pad', 'kneeR', 3, [4, 0]], ['pad', 'kneeL', 3, [-4, 0]]], dur: 2.4,
+      frames: [{ fx: 100, fy: 92, a: 25, b: 45, thf: 0.5, lR: 8, lL: 8, kR: 4, kL: 4 }, { fx: 100, fy: 92, a: 25, b: 45, thf: 0.5, lR: 60, lL: 60, kR: 22, kL: 22 }], cap: 'slight forward lean, control both ways' },
+    crunch: { props: [['line', 80, 98, 112, 98], ['line', 84, 98, 80, 50]], dur: 2.6,
+      fn: function (k) { var t = lerp(96, 52, k); return { x: 92, y: 95, t: t, h: t - 12, ua: t - 130, fa: t + 10, th: 0, sh: -90, ft: 0 }; }, cap: 'curl the ribs toward the pelvis' },
+
+    pullup: { props: [['line', 80, -5, 120, -5]], dur: 2.8,
+      frames: [{ x: 100, y: 71, t: 90, hand: [100, -5], eb: 1, th: -96, sh: -120, ft: -40 }, { x: 101, y: 45, t: 96, hand: [100, -5], eb: 1, th: -96, sh: -120, ft: -40 }], cap: 'full hang, elbows down to the ribs' },
+    spress: { props: [FL, ['line', 82, 97, 108, 97], ['line', 88, 97, 86, 40], ['db', 'hand']], dur: 2.6,
+      frames: [{ x: 95, y: 95, t: 90, hand: [103, 52], eb: -1, ankle: [124, 125], ft: 0 }, { x: 95, y: 95, t: 90, hand: [97, 20], eb: -1, ankle: [124, 125], ft: 0 }], cap: 'palms facing in, ribs down' },
+    latpd: { props: [FL, ['cable', 102, -18, 'hand'], ['line', 84, 92, 112, 92], ['line', 112, 80, 124, 80], ['bar', 'hand', 3]], dur: 2.6,
+      frames: [{ x: 100, y: 90, t: 92, hand: [101, 14], eb: -1, th: -2, sh: -90, ft: 0 }, { x: 100, y: 90, t: 102, hand: [104, 50], eb: -1, th: -2, sh: -90, ft: 0 }], cap: 'chest up, pull to the upper chest' },
+    rdfly: { v: 'front', props: [FL, ['rect', 84, 38, 32, 52], ['db', 'handR'], ['db', 'handL']], dur: 2.4,
+      frames: [{ fx: 100, fy: 80, a: 6, b: 10 }, { fx: 100, fy: 80, a: 82, b: 92 }], cap: 'chest on an incline bench, arms out wide, squeeze' },
+    icurl: { props: [FL, ['line', 104, 104, 72, 46], ['line', 96, 103, 120, 103], ['db', 'hand']], dur: 2.6,
+      frames: [{ x: 104, y: 100, t: 118, ua: -90, fa: -90, ankle: [134, 125], ft: 0 }, { x: 104, y: 100, t: 118, ua: -90, fa: 72, ankle: [134, 125], ft: 0 }], cap: 'elbows stay back, full stretch at the bottom' },
+    dip: { props: [['line', 98, 52, 112, 52]], dur: 2.6,
+      frames: [{ x: 95, y: 50, t: 80, hand: [104, 50], eb: 1, th: -100, sh: -150, ft: -150 }, { x: 92, y: 72, t: 70, hand: [104, 50], eb: 1, th: -100, sh: -150, ft: -150 }], cap: 'lean forward, stop before the shoulder stretches hard' },
+
+    hammer: { props: [FL, ['db', 'hand']], dur: 2.4,
+      frames: [st({ ua: -92, fa: -90 }), st({ ua: -95, fa: 78 })], cap: 'thumbs up, elbows pinned' },
+    wristcurl: { props: [FL, ['line', 74, 98, 104, 98], ['db', 'handEnd']], dur: 2.4,
+      frames: [{ x: 88, y: 95, t: 66, h: 40, hand: [120, 92], eb: -1, th: 0, sh: -88, ft: 0, hd: -60 }, { x: 88, y: 95, t: 66, h: 40, hand: [120, 92], eb: -1, th: 0, sh: -88, ft: 0, hd: 40 }], cap: 'forearm on the thigh, only the wrist moves, 3 s down' },
+    hang: { props: [['line', 80, -5, 120, -5]], dur: 3,
+      frames: [{ x: 100, y: 71, t: 90, hand: [100, -5], eb: 1, th: -92, sh: -100, ft: -50 }, { x: 100, y: 69, t: 90, hand: [100, -5], eb: 1, th: -92, sh: -100, ft: -50 }], cap: 'shoulders gently set, hold' },
+    farmer: { props: [FL, ['db', 'hand'], ['db', 'hand2']], dur: 1.2, loop: true,
+      fn: function (k) { var s = Math.sin(k * 2 * Math.PI); var a = -90 + 20 * s, b = -90 - 20 * s; return { x: 100, y: 76 + 2 * Math.abs(s), t: 90, ua: -90, fa: -90, th: a, sh: a - 8, th2: b, sh2: b - 8, ft: 0, ft2: 0 }; }, cap: 'heavy, tall, short steps' },
+    pushdown: { props: [FL, ['cable', 124, -16, 'hand'], ['bar', 'hand', 2.5]], dur: 2.4,
+      frames: [{ x: 100, y: 75, t: 80, ua: -96, fa: 25, th: -86, sh: -92, ft: 0 }, { x: 100, y: 75, t: 80, ua: -96, fa: -86, th: -86, sh: -92, ft: 0 }], cap: 'elbows pinned, full lockout' },
+    tib: { props: [FL, ['line', 86, -20, 86, 125]], dur: 2,
+      frames: [{ x: 95, y: 75.7, t: 100, ua: -95, fa: -95, th: -75, sh: -75, ft: 0 }, { x: 95, y: 75.7, t: 100, ua: -95, fa: -95, th: -75, sh: -75, ft: 34 }], cap: 'back on the wall, toes up, stop before any pinch' }
+  };
+
+  function poseAt(def, time) {
+    var k, fz = window.__FIG_FREEZE;
+    if (def.loop) { k = fz !== undefined ? fz : (time / def.dur) % 1; return def.fn(k); }
+    var c = (time / def.dur) % 2; k = fz !== undefined ? fz : ease(c < 1 ? c : 2 - c);
+    if (def.fn) return def.fn(k);
+    if (def.frames.length === 1) return def.frames[0];
+    return lerp(def.frames[0], def.frames[1], def.hold ? 1 : k);
+  }
+
+  var els = [];
+  function init() {
+    var list = document.querySelectorAll('[data-fig]');
+    for (var i = 0; i < list.length; i++) {
+      var el = list[i], def = F[el.getAttribute('data-fig')];
+      if (!def) continue;
+      var small = el.classList.contains('fig-sm');
+      el.innerHTML = '<svg viewBox="0 -22 200 152" aria-hidden="true"><g class="fg"></g>' +
+        (def.hold ? '<text class="fhold" x="186" y="-8" text-anchor="end">HOLD</text>' : '') + '</svg>' +
+        (!small && def.cap ? '<div class="fig-cap">' + def.cap + '</div>' : '');
+      els.push({ el: el, def: def, g: el.querySelector('g') });
+    }
+    requestAnimationFrame(tick);
+  }
+  var last = 0;
+  function tick(ts) {
+    requestAnimationFrame(tick);
+    if (ts - last < 33) return; last = ts;
+    var time = ts / 1000;
+    for (var i = 0; i < els.length; i++) {
+      var o = els[i];
+      if (o.el.offsetParent === null) continue;
+      o.g.innerHTML = draw(o.def, poseAt(o.def, time));
+    }
+  }
+  window.__FIGS = F;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+</script>
 </body>
 </html>
